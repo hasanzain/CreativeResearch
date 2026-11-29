@@ -47,14 +47,12 @@
         "strategy_version": { "type": "string" },
         "created_at": { "type": "string" },
         "updated_at": { "type": "string" },
-        "generated_at": { "type": "string" },
         "source_skill": { "type": "string", "const": "creative-research" },
         "upstream_source": { "type": "string" },
         "downstream_target": { "type": "string" },
         "research_flow_used": { "type": ["string", "null"] },
         "target_region": { "type": "string" },
         "output_slug": { "type": ["string", "null"] },
-        "output_path": { "type": ["string", "null"] },
         "confidence_definition": {
           "type": "string",
           "description": "Explicitly states creative_confidence is qualitative strategic alignment with evidence, NOT virality or conversion probability."

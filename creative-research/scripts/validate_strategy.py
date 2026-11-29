@@ -140,7 +140,6 @@ def validate_strategy(data: dict) -> list[str]:
 
     for opp in data["creative_opportunities"]:
         for sid in opp.get("supporting_signal_ids", []):
-
             if sid not in sig_ids:
                 errors.append(f"Opportunity {opp.get('id')} references unknown signal {sid}")
 
@@ -203,7 +202,6 @@ def validate_strategy(data: dict) -> list[str]:
             errors.append(f"Direction {d.get('id')} production_handoff.user_override_allowed must be true")
         if handoff.get("direction_id") != d.get("id"):
             errors.append(f"Direction {d.get('id')} production_handoff.direction_id must match direction id")
-        th = d.get("test_hypothesis", {})
         mp = th.get("measurement_plan") if isinstance(th, dict) else None
         if not isinstance(mp, dict):
             errors.append(f"Direction {d.get('id')} test_hypothesis missing measurement_plan")
