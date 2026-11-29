@@ -123,6 +123,8 @@ Expected research fields:
 - `derived_insights`
 - `ai_inferred_hypotheses`
 - `data_gaps_flagged`
+- `source_manifest` mapping JSON Pointers to source video IDs when pointers do not contain video objects
+- `research_run_manifest` containing `research_run_id`, `upstream_artifact_hash`, `created_at`, and `query_set_hash`
 
 The skill treats them as different epistemic layers:
 
@@ -135,9 +137,11 @@ The skill treats them as different epistemic layers:
 
 Missing fields must remain missing or be reported as data gaps. Never fill them with guessed values.
 
+If any required upstream section is absent, output must set `input_quality: "PARTIAL"`, list `missing_sections`, set `strategy_confidence_cap: "LOW"`, and preserve `input_provenance` as separate `raw_observed`, `upstream_analysis`, and `upstream_hypothesis` lists.
+
 ### 3. Research identity
 
-Pass a stable `research_run_id` when available. It must be copied into strategy metadata so downstream users can trace every strategy back to its research run.
+Pass a stable `research_run_id` from an upstream run manifest. The manifest must include an SHA-256 `upstream_artifact_hash`, `created_at`, `query_set_hash`, and artifact path. Strategy metadata copies and validator-checks these values; a label invented inside creative-research is not sufficient.
 
 ## Evidence references
 
@@ -165,6 +169,8 @@ Use:
 - Multiple video IDs for a cross-video observation.
 - An empty `source_video_ids` list for aggregate metrics, search data, cross-source comments, and data gaps.
 - A deterministic JSON Pointer into the original research artifact.
+- `source_video_ids` must match the pointed data or the upstream `source_manifest`.
+- Validator resolves each pointer, compares `observation` to the source value, and rejects unresolved or mismatched provenance.
 - `limitations` for sample scope, missing OCR, missing private analytics, or other constraints.
 
 Supported `source_type` values:
@@ -209,7 +215,7 @@ Do not collapse angle and format into one label. Every execution uses six dimens
 }
 ```
 
-Each format and recommended direction also carries `execution_evidence` for all six dimensions. Use `NOT_EVALUATED` when research has no relevant evidence. Keep these categories separate:
+Each format and recommended direction also carries `execution_evidence` for all six dimensions. Every dimension includes `source_signal_ids`; use `NOT_EVALUATED` with an empty list when research has no relevant evidence. Angle evidence never transfers automatically to format evidence. Keep these categories separate:
 
 - Evidence-backed choice.
 - Reasonable creative interpretation.
@@ -227,6 +233,11 @@ Important metadata:
 - `strategy_version`
 - `created_at`
 - `updated_at`
+- `research_run_manifest`
+- `input_quality`, `missing_sections`, `strategy_confidence_cap`, `input_provenance`
+- `experimental_directions` to separate experiments from ranked recommendations
+
+`TIER_4_ORGANIC_TRACTION` caps evidence strength at `MEDIUM`; `TIER_5_ADJACENT_PATTERN` caps it at `LOW`; `TIER_6_INTERNAL_HYPOTHESIS` caps it at `EXPLORATORY`. `minimum_sample: null` requires `minimum_sample_status: "TO_BE_DEFINED_BEFORE_TEST"`.
 
 Recommended storage prevents accidental overwrites:
 
@@ -269,9 +280,15 @@ A production-ready handoff requires approval bindings at strategy level and insi
     "approved_at": "<actual user approval timestamp>",
     "approved_scope": [
       "creative_angle",
+      "core_message",
       "creative_execution",
-      "brand_voice"
-    ]
+      "brand_voice",
+      "cta_guidance",
+      "production_tier"
+    ],
+    "approved_strategy_version": "1.0.0",
+    "approval_actor": "USER",
+    "approved_direction_fingerprint": "<validator-generated fingerprint>"
   },
   "recommended_directions": [
     {
@@ -306,6 +323,9 @@ Unverified product claims must use:
 ```json
 {
   "status": "REQUIRES_VERIFICATION",
+  "verification_status": "UNVERIFIED",
+  "verification_owner": "brand_owner",
+  "required_evidence": "Product test or distribution record",
   "allowed_in_production_copy": false
 }
 ```
@@ -324,9 +344,11 @@ When a user chooses a tier above the recommendation, preserve the choice and rec
 
 ### Upstream: `market-research`
 
-- [ ] Emit a stable `research_run_id`.
+- [ ] Emit a stable `research_run_id` from a run manifest.
+- [ ] Emit `upstream_artifact_hash`, `created_at`, and `query_set_hash` in the run manifest.
 - [ ] Preserve raw observations separately from derived insights and hypotheses.
 - [ ] Include `data_gaps_flagged`.
+- [ ] Include `source_manifest` when source IDs cannot be inferred from pointed objects.
 - [ ] Make source fields addressable by JSON Pointer.
 - [ ] Do not claim private analytics that were not collected.
 
@@ -336,7 +358,8 @@ When a user chooses a tier above the recommendation, preserve the choice and rec
 - [ ] Create generic traceable evidence references.
 - [ ] Keep facts, insights, hypotheses, opportunities, territories, directions, and experiments separate.
 - [ ] Keep angle separate from six-dimensional execution.
-- [ ] Mark unverified claims.
+- [ ] Mark unverified claims with owner and required evidence.
+- [ ] Separate `recommended_directions` from `experimental_directions`.
 - [ ] Emit `PROPOSED` until the user explicitly approves.
 - [ ] Run structural and reasoning validation.
 
@@ -361,6 +384,7 @@ creative-research/
 │   └── creative-strategy.schema.json
 ├── examples/
 │   ├── wowin-research-input.json
+│   ├── wowin-research-run-manifest.json
 │   └── wowin-explore-output.json
 ├── templates/
 │   └── creative-strategy.template.json

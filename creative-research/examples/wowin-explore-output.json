@@ -6,6 +6,13 @@
     "strategy_version": "1.0.0",
     "created_at": "2026-11-29T00:00:00Z",
     "updated_at": "2026-11-29T00:00:00Z",
+    "research_run_manifest": {
+      "research_run_id": "wowin-research-2026-11-29",
+      "upstream_artifact_hash": "52941ee57fe1f9bf2a3553d5e8f26c0d55a8d462402baa1e974c39f1ad6bbd1e",
+      "created_at": "2026-11-29T00:00:00Z",
+      "query_set_hash": "wowin-query-set-2026-11-29",
+      "manifest_artifact": "examples/wowin-research-run-manifest.json"
+    },
     "source_skill": "creative-research",
     "upstream_source": "examples/wowin-research-input.json",
     "downstream_target": "video-production",
@@ -16,12 +23,24 @@
   },
   "strategy_status": "PROPOSED",
   "selected_direction_id": null,
+  "input_quality": "PARTIAL",
+  "missing_sections": ["raw_comments", "first_party_metrics"],
+  "strategy_confidence_cap": "LOW",
+  "input_provenance": {
+    "raw_observed": ["factual_metrics", "outlier_dataset", "market_demand", "audience_intelligence", "source_manifest"],
+    "upstream_analysis": ["derived_insights"],
+    "upstream_hypothesis": ["ai_inferred_hypotheses"]
+  },
+  "experimental_directions": ["dir_3"],
   "user_approval": {
     "approved": false,
     "approval_source": null,
     "approved_direction_id": null,
     "approved_at": null,
     "approved_scope": [],
+    "approved_strategy_version": null,
+    "approval_actor": null,
+    "approved_direction_fingerprint": null,
     "invalidated_reason": null,
     "notes": null
   },
@@ -104,7 +123,7 @@
             "source_video_ids": ["wowin_creator_01"],
             "source_url": "https://www.tiktok.com/@creator/video/wowin_creator_01"
           },
-          "observation": 0.0585,
+          "observation": 5.85,
           "limitations": ["Metric is an engagement proxy, not sales evidence"]
         }
       ],
@@ -146,12 +165,12 @@
         {
           "source_ref": {
             "artifact": "examples/wowin-research-input.json",
-            "json_pointer": "/outlier_dataset",
-            "source_type": "COMPETITOR_REVIEW",
+            "json_pointer": "/derived_insights/1",
+            "source_type": "UPSTREAM_ANALYSIS",
             "source_video_ids": ["comp_promo_01", "comp_bundle_02"],
             "source_url": null
           },
-          "observation": "Two sampled competitor videos combine high reach with price, promo, or bundle context.",
+          "observation": "Competitor reach (650k-1.65M plays) is heavily associated with aggressive price, promo, and bundling hooks.",
           "limitations": ["Two videos are not a causal market-wide pattern", "OCR remains pending"]
         }
       ],
@@ -211,7 +230,7 @@
             "source_video_ids": [],
             "source_url": null
           },
-          "observation": 0.0059,
+          "observation": 0.59,
           "limitations": ["Median represents available research sample, not the entire TikTok market"]
         }
       ],
@@ -258,6 +277,9 @@
       {
         "claim": "Rasa gurih dan kental mirip racikan abang bakso",
         "status": "REQUIRES_VERIFICATION",
+        "verification_status": "UNVERIFIED",
+        "verification_owner": "brand_owner",
+        "required_evidence": "Product sensory test",
         "allowed_in_production_copy": false,
         "source_ref": null,
         "note": "Verifikasi kesesuaian profil rasa produk sebelum dijadikan klaim utama."
@@ -265,6 +287,9 @@
       {
         "claim": "Ketersediaan COD dan daftar kanal pembelian (online/warung)",
         "status": "REQUIRES_VERIFICATION",
+        "verification_status": "UNVERIFIED",
+        "verification_owner": "brand_owner",
+        "required_evidence": "Current distribution record and COD policy",
         "allowed_in_production_copy": false,
         "source_ref": null,
         "note": "Wajib dikonfirmasi pemilik brand sebelum dimasukkan ke CTA."
@@ -324,12 +349,12 @@
       "evidence_for_angle": "MEDIUM",
       "evidence_for_format": "MEDIUM",
       "execution_evidence": {
-        "content_type": {"evidence_strength": "MEDIUM", "basis": "Food demonstration appears in the sampled Wowin video."},
-        "narrative_structure": {"evidence_strength": "MEDIUM", "basis": "Storytelling is inferred from the sampled nostalgia transcript."},
-        "presentation_mode": {"evidence_strength": "NOT_EVALUATED", "basis": "Presentation mode is not isolated in the research payload."},
-        "visual_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "Visual treatment is not evaluated in the payload."},
-        "tone": {"evidence_strength": "MEDIUM", "basis": "Warm, familiar tone is inferred from the sampled transcript."},
-        "audio_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "Audio treatment is not evaluated in the payload."}
+        "content_type": {"evidence_strength": "MEDIUM", "basis": "Food demonstration appears in the sampled Wowin video.", "source_signal_ids": ["sig_1"]},
+        "narrative_structure": {"evidence_strength": "NOT_EVALUATED", "basis": "Narrative structure is not directly measured in the research payload.", "source_signal_ids": []},
+        "presentation_mode": {"evidence_strength": "NOT_EVALUATED", "basis": "Presentation mode is not isolated in the research payload.", "source_signal_ids": []},
+        "visual_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "Visual treatment is not evaluated in the payload.", "source_signal_ids": []},
+        "tone": {"evidence_strength": "NOT_EVALUATED", "basis": "Tone is not directly measured in the research payload.", "source_signal_ids": []},
+        "audio_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "Audio treatment is not evaluated in the payload.", "source_signal_ids": []}
       },
       "is_experimental_format": false,
       "reasoning": "Paling dekat dengan pola video kreator wowin_creator_01 sambil menutup friksi beli/COD di akhir."
@@ -351,12 +376,12 @@
       "evidence_for_angle": "MEDIUM",
       "evidence_for_format": "EXPLORATORY",
       "execution_evidence": {
-        "content_type": {"evidence_strength": "MEDIUM", "basis": "Food demonstration appears in the sampled Wowin video."},
-        "narrative_structure": {"evidence_strength": "MEDIUM", "basis": "Storytelling is inferred from the sampled nostalgia transcript."},
-        "presentation_mode": {"evidence_strength": "NOT_EVALUATED", "basis": "POV is not isolated in the research payload."},
-        "visual_treatment": {"evidence_strength": "EXPLORATORY", "basis": "Cinematic treatment has no direct category evidence."},
-        "tone": {"evidence_strength": "LOW", "basis": "Warm tone is a creative interpretation of the sampled transcript."},
-        "audio_treatment": {"evidence_strength": "EXPLORATORY", "basis": "Natural sound is not measured in the research payload."}
+        "content_type": {"evidence_strength": "MEDIUM", "basis": "Food demonstration appears in the sampled Wowin video.", "source_signal_ids": ["sig_1"]},
+        "narrative_structure": {"evidence_strength": "NOT_EVALUATED", "basis": "Narrative structure is not directly measured in the research payload.", "source_signal_ids": []},
+        "presentation_mode": {"evidence_strength": "NOT_EVALUATED", "basis": "POV is not isolated in the research payload.", "source_signal_ids": []},
+        "visual_treatment": {"evidence_strength": "EXPLORATORY", "basis": "Cinematic treatment has no direct category evidence.", "source_signal_ids": []},
+        "tone": {"evidence_strength": "NOT_EVALUATED", "basis": "Tone is not directly measured in the research payload.", "source_signal_ids": []},
+        "audio_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "Audio treatment is not directly measured in the research payload.", "source_signal_ids": []}
       },
       "is_experimental_format": true,
       "reasoning": "Angle nostalgia didukung sinyal awal, tetapi eksekusi visual sinematik belum memiliki bukti performa di sampel riset."
@@ -378,12 +403,12 @@
       "evidence_for_angle": "HIGH",
       "evidence_for_format": "LOW",
       "execution_evidence": {
-        "content_type": {"evidence_strength": "MEDIUM", "basis": "Food demonstration appears in the sampled Wowin video."},
-        "narrative_structure": {"evidence_strength": "MEDIUM", "basis": "Storytelling is inferred from the sampled nostalgia transcript."},
-        "presentation_mode": {"evidence_strength": "NOT_EVALUATED", "basis": "Presentation mode is not isolated in the research payload."},
-        "visual_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "Visual treatment is not evaluated in the payload."},
-        "tone": {"evidence_strength": "MEDIUM", "basis": "Warm, familiar tone is inferred from the sampled transcript."},
-        "audio_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "Audio treatment is not evaluated in the payload."}
+        "content_type": {"evidence_strength": "MEDIUM", "basis": "Food demonstration appears in the sampled Wowin video.", "source_signal_ids": ["sig_1"]},
+        "narrative_structure": {"evidence_strength": "NOT_EVALUATED", "basis": "Narrative structure is not directly measured in the research payload.", "source_signal_ids": []},
+        "presentation_mode": {"evidence_strength": "NOT_EVALUATED", "basis": "Presentation mode is not isolated in the research payload.", "source_signal_ids": []},
+        "visual_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "Visual treatment is not evaluated in the payload.", "source_signal_ids": []},
+        "tone": {"evidence_strength": "NOT_EVALUATED", "basis": "Tone is not directly measured in the research payload.", "source_signal_ids": []},
+        "audio_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "Audio treatment is not evaluated in the payload.", "source_signal_ids": []}
       },
       "is_experimental_format": false,
       "reasoning": "Langsung menjawab komentar lokasi beli & COD sebagai video pendamping."
@@ -394,6 +419,7 @@
       "id": "dir_1",
       "rank": 1,
       "epistemic_type": "RECOMMENDATION",
+      "recommendation_status": "PRIMARY_RECOMMENDATION",
       "direction": "UGC Nostalgia Rasa + Kejelasan Cara Beli & COD",
       "territory_id": "ter_1",
       "creative_execution": {
@@ -412,17 +438,17 @@
         "feasibility": "HIGH",
         "risk_level": "LOW"
       },
-      "evidence_strength": "MEDIUM",
+      "evidence_strength": "LOW",
       "strategic_fit": "HIGH",
-      "creative_confidence": "MEDIUM",
+      "creative_confidence": "LOW",
       "confidence_basis": "Angle didukung 1 video kreator (bukan pola massal) dan friksi pembelian didukung komentar berintent tinggi; konversi penjualan belum terukur.",
       "execution_evidence": {
-        "content_type": {"evidence_strength": "MEDIUM", "basis": "Food demonstration appears in the sampled Wowin video."},
-        "narrative_structure": {"evidence_strength": "MEDIUM", "basis": "Storytelling is inferred from the sampled nostalgia transcript."},
-        "presentation_mode": {"evidence_strength": "NOT_EVALUATED", "basis": "Presentation mode is not isolated in the research payload."},
-        "visual_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "Raw handheld treatment is not evaluated in the payload."},
-        "tone": {"evidence_strength": "MEDIUM", "basis": "Warm, familiar tone is inferred from the sampled transcript."},
-        "audio_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "Audio treatment is not evaluated in the payload."}
+        "content_type": {"evidence_strength": "MEDIUM", "basis": "Food demonstration appears in the sampled Wowin video.", "source_signal_ids": ["sig_1"]},
+        "narrative_structure": {"evidence_strength": "NOT_EVALUATED", "basis": "Narrative structure is not directly measured in the research payload.", "source_signal_ids": []},
+        "presentation_mode": {"evidence_strength": "NOT_EVALUATED", "basis": "Presentation mode is not isolated in the research payload.", "source_signal_ids": []},
+        "visual_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "Raw handheld treatment is not evaluated in the payload.", "source_signal_ids": []},
+        "tone": {"evidence_strength": "NOT_EVALUATED", "basis": "Tone is not directly measured in the research payload.", "source_signal_ids": []},
+        "audio_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "Audio treatment is not evaluated in the payload.", "source_signal_ids": []}
       },
       "test_hypothesis": {
         "hypothesis": "Membuka video dengan memori rasa abang bakso + info COD eksplisit di CTA akan meningkatkan comment purchase-intent dibanding video produk biasa.",
@@ -434,6 +460,7 @@
           "baseline": "category_median_and_prior_product_video",
           "measurement_window": "7_days",
           "minimum_sample": null,
+          "minimum_sample_status": "TO_BE_DEFINED_BEFORE_TEST",
           "data_source": "account_analytics_and_comment_review",
           "pass_signal": "Above baseline; no invented threshold",
           "guardrail_metric": "engagement_rate",
@@ -470,6 +497,7 @@
       "id": "dir_2",
       "rank": 2,
       "epistemic_type": "RECOMMENDATION",
+      "recommendation_status": "PRIMARY_RECOMMENDATION",
       "direction": "Demo Tekstur Kental untuk Masak Cepat",
       "territory_id": "ter_2",
       "creative_execution": {
@@ -488,17 +516,17 @@
         "feasibility": "HIGH",
         "risk_level": "LOW"
       },
-      "evidence_strength": "MEDIUM",
+      "evidence_strength": "LOW",
       "strategic_fit": "MEDIUM",
-      "creative_confidence": "MEDIUM",
+      "creative_confidence": "LOW",
       "confidence_basis": "Didukung temuan kelemahan review kompetitor dan permintaan pencarian 'kecap manis gurih kental'.",
       "execution_evidence": {
-        "content_type": {"evidence_strength": "MEDIUM", "basis": "Food demonstration fits search demand and category context."},
-        "narrative_structure": {"evidence_strength": "LOW", "basis": "Problem-solution is a reasonable interpretation, not directly measured."},
-        "presentation_mode": {"evidence_strength": "NOT_EVALUATED", "basis": "Presentation mode is not isolated in the research payload."},
-        "visual_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "Clean studio treatment is not evaluated in the payload."},
-        "tone": {"evidence_strength": "LOW", "basis": "Direct practical tone follows the stated purchase context."},
-        "audio_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "ASMR is experimental in this payload."}
+        "content_type": {"evidence_strength": "NOT_EVALUATED", "basis": "Content type is not isolated by the available search-demand evidence.", "source_signal_ids": []},
+        "narrative_structure": {"evidence_strength": "NOT_EVALUATED", "basis": "Narrative structure is not directly measured in the research payload.", "source_signal_ids": []},
+        "presentation_mode": {"evidence_strength": "NOT_EVALUATED", "basis": "Presentation mode is not isolated in the research payload.", "source_signal_ids": []},
+        "visual_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "Clean studio treatment is not evaluated in the payload.", "source_signal_ids": []},
+        "tone": {"evidence_strength": "NOT_EVALUATED", "basis": "Tone is not directly measured in the research payload.", "source_signal_ids": []},
+        "audio_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "ASMR is experimental in this payload.", "source_signal_ids": []}
       },
       "test_hypothesis": {
         "hypothesis": "Menunjukkan tekstur kental saat dituang di 3 detik pertama akan menghasilkan hold/save rate lebih tinggi daripada intro produk generik.",
@@ -510,6 +538,7 @@
           "baseline": "category_median_and_prior_product_video",
           "measurement_window": "7_days",
           "minimum_sample": null,
+          "minimum_sample_status": "TO_BE_DEFINED_BEFORE_TEST",
           "data_source": "account_analytics",
           "pass_signal": "Above baseline; no invented threshold",
           "guardrail_metric": "engagement_rate",
@@ -545,6 +574,7 @@
       "id": "dir_3",
       "rank": 3,
       "epistemic_type": "EXPERIMENT",
+      "recommendation_status": "SECONDARY_EXPERIMENT",
       "direction": "Eksperimen Cinematic POV Nostalgia Rasa",
       "territory_id": "ter_1",
       "creative_execution": {
@@ -568,12 +598,12 @@
       "creative_confidence": "EXPLORATORY",
       "confidence_basis": "Angle memiliki sinyal awal, namun gaya visual sinematik belum terbukti pada dataset kategori ini.",
       "execution_evidence": {
-        "content_type": {"evidence_strength": "MEDIUM", "basis": "Food demonstration appears in the sampled Wowin video."},
-        "narrative_structure": {"evidence_strength": "MEDIUM", "basis": "Storytelling is inferred from the sampled nostalgia transcript."},
-        "presentation_mode": {"evidence_strength": "NOT_EVALUATED", "basis": "POV is not isolated in the research payload."},
-        "visual_treatment": {"evidence_strength": "EXPLORATORY", "basis": "Cinematic treatment has no direct category evidence."},
-        "tone": {"evidence_strength": "LOW", "basis": "Warm tone is a creative interpretation of the sampled transcript."},
-        "audio_treatment": {"evidence_strength": "EXPLORATORY", "basis": "Natural sound is not measured in the research payload."}
+        "content_type": {"evidence_strength": "MEDIUM", "basis": "Food demonstration appears in the sampled Wowin video.", "source_signal_ids": ["sig_1"]},
+        "narrative_structure": {"evidence_strength": "NOT_EVALUATED", "basis": "Narrative structure is not directly measured in the research payload.", "source_signal_ids": []},
+        "presentation_mode": {"evidence_strength": "NOT_EVALUATED", "basis": "POV is not isolated in the research payload.", "source_signal_ids": []},
+        "visual_treatment": {"evidence_strength": "EXPLORATORY", "basis": "Cinematic treatment has no direct category evidence.", "source_signal_ids": []},
+        "tone": {"evidence_strength": "NOT_EVALUATED", "basis": "Tone is not directly measured in the research payload.", "source_signal_ids": []},
+        "audio_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "Audio treatment is not directly measured in the research payload.", "source_signal_ids": []}
       },
       "test_hypothesis": {
         "hypothesis": "Treatment visual sinematik dengan suara masakan alami memperpanjang retensi cerita nostalgia dibanding UGC standar.",
@@ -585,6 +615,7 @@
           "baseline": "category_median_and_dir_1_baseline",
           "measurement_window": "7_days",
           "minimum_sample": null,
+          "minimum_sample_status": "TO_BE_DEFINED_BEFORE_TEST",
           "data_source": "account_analytics",
           "pass_signal": "Above baseline; private retention unavailable",
           "guardrail_metric": "save_rate",

@@ -9,6 +9,10 @@
     "strategy_status",
     "selected_direction_id",
     "user_approval",
+    "input_quality",
+    "missing_sections",
+    "strategy_confidence_cap",
+    "input_provenance",
     "input_context",
     "creative_mode",
     "creative_diagnosis",
@@ -35,6 +39,7 @@
         "strategy_version",
         "created_at",
         "updated_at",
+        "research_run_manifest",
         "source_skill",
         "upstream_source",
         "downstream_target",
@@ -56,8 +61,43 @@
         "confidence_definition": {
           "type": "string",
           "description": "Explicitly states creative_confidence is qualitative strategic alignment with evidence, NOT virality or conversion probability."
+        },
+        "research_run_manifest": {
+          "type": "object",
+          "required": ["research_run_id", "upstream_artifact_hash", "created_at", "query_set_hash", "manifest_artifact"],
+          "additionalProperties": false,
+          "properties": {
+            "research_run_id": { "type": "string" },
+            "upstream_artifact_hash": { "type": "string" },
+            "created_at": { "type": "string" },
+            "query_set_hash": { "type": "string" },
+            "manifest_artifact": { "type": "string" }
+          }
         }
       }
+    },
+    "input_quality": {
+      "type": "string",
+      "enum": ["COMPLETE", "PARTIAL"]
+    },
+    "missing_sections": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "strategy_confidence_cap": { "$ref": "#/$defs/evidence_level" },
+    "input_provenance": {
+      "type": "object",
+      "required": ["raw_observed", "upstream_analysis", "upstream_hypothesis"],
+      "additionalProperties": false,
+      "properties": {
+        "raw_observed": { "type": "array", "items": { "type": "string" } },
+        "upstream_analysis": { "type": "array", "items": { "type": "string" } },
+        "upstream_hypothesis": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "experimental_directions": {
+      "type": "array",
+      "items": { "type": "string" }
     },
     "strategy_status": {
       "type": "string",
@@ -74,6 +114,9 @@
         "approved_direction_id",
         "approved_at",
         "approved_scope",
+        "approved_strategy_version",
+        "approval_actor",
+        "approved_direction_fingerprint",
         "invalidated_reason",
         "notes"
       ],
@@ -85,6 +128,9 @@
         },
         "approved_direction_id": { "type": ["string", "null"] },
         "approved_at": { "type": ["string", "null"] },
+        "approved_strategy_version": { "type": ["string", "null"] },
+        "approval_actor": { "type": ["string", "null"], "enum": ["USER", null] },
+        "approved_direction_fingerprint": { "type": ["string", "null"] },
         "approved_scope": {
           "type": "array",
           "items": {
@@ -236,10 +282,13 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["claim", "status", "allowed_in_production_copy", "note"],
+            "required": ["claim", "status", "verification_status", "verification_owner", "required_evidence", "allowed_in_production_copy", "note"],
             "properties": {
               "claim": { "type": "string" },
               "status": { "type": "string", "enum": ["GROUNDED", "REQUIRES_VERIFICATION"] },
+              "verification_status": { "type": "string", "enum": ["VERIFIED", "UNVERIFIED"] },
+              "verification_owner": { "type": "string" },
+              "required_evidence": { "type": "string" },
               "allowed_in_production_copy": { "type": "boolean" },
               "source_ref": { "$ref": "#/$defs/source_ref_nullable" },
               "note": { "type": "string" }
@@ -310,6 +359,7 @@
           "id",
           "rank",
           "epistemic_type",
+          "recommendation_status",
           "direction",
           "territory_id",
           "creative_execution",
@@ -329,6 +379,7 @@
           "id": { "type": "string" },
           "rank": { "type": "integer", "minimum": 1 },
           "epistemic_type": { "type": "string", "enum": ["RECOMMENDATION", "EXPERIMENT"] },
+          "recommendation_status": { "type": "string", "enum": ["PRIMARY_RECOMMENDATION", "SECONDARY_RECOMMENDATION", "SECONDARY_EXPERIMENT"] },
           "direction": { "type": "string" },
           "territory_id": { "type": "string" },
           "creative_execution": { "$ref": "#/$defs/creative_execution" },
@@ -364,6 +415,7 @@
                   "baseline",
                   "measurement_window",
                   "minimum_sample",
+                  "minimum_sample_status",
                   "data_source",
                   "pass_signal",
                   "guardrail_metric",
@@ -374,6 +426,7 @@
                   "baseline": { "type": "string" },
                   "measurement_window": { "type": "string" },
                   "minimum_sample": { "type": ["integer", "null"], "minimum": 1 },
+                  "minimum_sample_status": { "type": "string", "enum": ["DEFINED", "TO_BE_DEFINED_BEFORE_TEST"] },
                   "data_source": { "type": "string" },
                   "pass_signal": { "type": "string" },
                   "guardrail_metric": { "type": "string" },
@@ -565,7 +618,7 @@
       "additionalProperties": false,
       "properties": {
         "source_ref": { "$ref": "#/$defs/source_ref" },
-        "observation": { "type": ["string", "number", "boolean"] },
+        "observation": { "type": ["string", "number", "boolean", "null"] },
         "limitations": { "type": "array", "items": { "type": "string" } }
       }
     },
@@ -594,15 +647,17 @@
     },
     "dimension_evidence_item": {
       "type": "object",
-      "required": ["evidence_strength", "basis"],
+      "required": ["evidence_strength", "basis", "source_signal_ids"],
       "additionalProperties": false,
       "properties": {
         "evidence_strength": { "$ref": "#/$defs/dimension_evidence_level" },
-        "basis": { "type": "string" }
+        "basis": { "type": "string" },
+        "source_signal_ids": { "type": "array", "items": { "type": "string" } }
       }
     },
     "execution_evidence_map": {
       "type": "object",
+      "required": ["content_type", "narrative_structure", "presentation_mode", "visual_treatment", "tone", "audio_treatment"],
       "additionalProperties": false,
       "properties": {
         "content_type": { "$ref": "#/$defs/dimension_evidence_item" },

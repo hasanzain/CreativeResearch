@@ -6,6 +6,13 @@
     "strategy_version": "1.0.0",
     "created_at": "2026-01-01T00:00:00Z",
     "updated_at": "2026-01-01T00:00:00Z",
+    "research_run_manifest": {
+      "research_run_id": "research_run_template",
+      "upstream_artifact_hash": "template_hash",
+      "created_at": "2026-01-01T00:00:00Z",
+      "query_set_hash": "template_query_hash",
+      "manifest_artifact": "research-run-manifest.template.json"
+    },
     "source_skill": "creative-research",
     "upstream_source": "research-payload.json",
     "downstream_target": "video-production",
@@ -16,12 +23,24 @@
   },
   "strategy_status": "PROPOSED",
   "selected_direction_id": null,
+  "input_quality": "PARTIAL",
+  "missing_sections": ["raw_comments", "source_manifest", "first_party_metrics"],
+  "strategy_confidence_cap": "LOW",
+  "input_provenance": {
+    "raw_observed": ["factual_metrics", "outlier_dataset", "market_demand", "audience_intelligence", "source_manifest"],
+    "upstream_analysis": ["derived_insights"],
+    "upstream_hypothesis": ["ai_inferred_hypotheses"]
+  },
+  "experimental_directions": [],
   "user_approval": {
     "approved": false,
     "approval_source": null,
     "approved_direction_id": null,
     "approved_at": null,
     "approved_scope": [],
+    "approved_strategy_version": null,
+    "approval_actor": null,
+    "approved_direction_fingerprint": null,
     "invalidated_reason": null,
     "notes": null
   },
@@ -76,8 +95,8 @@
             "source_video_ids": [],
             "source_url": null
           },
-          "observation": "placeholder",
-          "limitations": ["Template evidence only"]
+          "observation": null,
+          "limitations": ["Template only; populate from resolved source pointer."]
         }
       ],
       "limitations": [],
@@ -114,6 +133,9 @@
       {
         "claim": "",
         "status": "REQUIRES_VERIFICATION",
+        "verification_status": "UNVERIFIED",
+        "verification_owner": "brand_owner",
+        "required_evidence": "Product test or distribution record",
         "allowed_in_production_copy": false,
         "source_ref": null,
         "note": ""
@@ -149,14 +171,14 @@
       "strategic_role": "",
       "works_with_territory": true,
       "evidence_for_angle": "MEDIUM",
-      "evidence_for_format": "LOW",
+      "evidence_for_format": "EXPLORATORY",
       "execution_evidence": {
-        "content_type": {"evidence_strength": "NOT_EVALUATED", "basis": "No relevant source"},
-        "narrative_structure": {"evidence_strength": "NOT_EVALUATED", "basis": "No relevant source"},
-        "presentation_mode": {"evidence_strength": "NOT_EVALUATED", "basis": "No relevant source"},
-        "visual_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "No relevant source"},
-        "tone": {"evidence_strength": "NOT_EVALUATED", "basis": "No relevant source"},
-        "audio_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "No relevant source"}
+        "content_type": {"evidence_strength": "NOT_EVALUATED", "basis": "No relevant source", "source_signal_ids": []},
+        "narrative_structure": {"evidence_strength": "NOT_EVALUATED", "basis": "No relevant source", "source_signal_ids": []},
+        "presentation_mode": {"evidence_strength": "NOT_EVALUATED", "basis": "No relevant source", "source_signal_ids": []},
+        "visual_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "No relevant source", "source_signal_ids": []},
+        "tone": {"evidence_strength": "NOT_EVALUATED", "basis": "No relevant source", "source_signal_ids": []},
+        "audio_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "No relevant source", "source_signal_ids": []}
       },
       "is_experimental_format": false,
       "reasoning": ""
@@ -167,6 +189,7 @@
       "id": "dir_1",
       "rank": 1,
       "epistemic_type": "RECOMMENDATION",
+      "recommendation_status": "PRIMARY_RECOMMENDATION",
       "direction": "",
       "territory_id": "ter_1",
       "creative_execution": {
@@ -190,12 +213,12 @@
       "creative_confidence": "MEDIUM",
       "confidence_basis": "",
       "execution_evidence": {
-        "content_type": {"evidence_strength": "NOT_EVALUATED", "basis": "No relevant source"},
-        "narrative_structure": {"evidence_strength": "NOT_EVALUATED", "basis": "No relevant source"},
-        "presentation_mode": {"evidence_strength": "NOT_EVALUATED", "basis": "No relevant source"},
-        "visual_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "No relevant source"},
-        "tone": {"evidence_strength": "NOT_EVALUATED", "basis": "No relevant source"},
-        "audio_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "No relevant source"}
+        "content_type": {"evidence_strength": "NOT_EVALUATED", "basis": "No relevant source", "source_signal_ids": []},
+        "narrative_structure": {"evidence_strength": "NOT_EVALUATED", "basis": "No relevant source", "source_signal_ids": []},
+        "presentation_mode": {"evidence_strength": "NOT_EVALUATED", "basis": "No relevant source", "source_signal_ids": []},
+        "visual_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "No relevant source", "source_signal_ids": []},
+        "tone": {"evidence_strength": "NOT_EVALUATED", "basis": "No relevant source", "source_signal_ids": []},
+        "audio_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "No relevant source", "source_signal_ids": []}
       },
       "test_hypothesis": {
         "hypothesis": "",
@@ -207,6 +230,7 @@
           "baseline": "category_median",
           "measurement_window": "",
           "minimum_sample": null,
+          "minimum_sample_status": "TO_BE_DEFINED_BEFORE_TEST",
           "data_source": "account_analytics",
           "pass_signal": "",
           "guardrail_metric": "engagement_rate",

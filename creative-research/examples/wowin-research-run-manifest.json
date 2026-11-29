@@ -1,0 +1,7 @@
+{
+  "research_run_id": "wowin-research-2026-11-29",
+  "upstream_artifact": "examples/wowin-research-input.json",
+  "upstream_artifact_hash": "52941ee57fe1f9bf2a3553d5e8f26c0d55a8d462402baa1e974c39f1ad6bbd1e",
+  "created_at": "2026-11-29T00:00:00Z",
+  "query_set_hash": "wowin-query-set-2026-11-29"
+}

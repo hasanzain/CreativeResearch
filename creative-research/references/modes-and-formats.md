@@ -32,7 +32,7 @@ Never reject a user-requested execution style because research lacks examples of
 1. `evidence_for_angle`: Strength of the strategic angle (e.g., `HIGH`).
 2. `evidence_for_format`: Strength of the execution style in observed research (e.g., `LOW` or `EXPLORATORY`).
 3. `is_experimental_format`: `true`.
-4. `execution_evidence`: one entry per dimension when evidence exists; use `NOT_EVALUATED` when it does not.
+4. `execution_evidence`: one entry per dimension with `source_signal_ids`; use `NOT_EVALUATED` and an empty `source_signal_ids` list when it does not. Angle evidence never supplies format evidence.
 5. `works_with_territory`: Whether the angle translates cleanly, plus `execution_risk` and `epistemic_type: "EXPERIMENT"`.
 
 Separate evidence-backed choices, reasonable creative interpretations, experiments, and user-preference choices. Do not force a rating where no relevant data exists.
@@ -70,3 +70,4 @@ Lifecycle: `DRAFT` → `PROPOSED` → `USER_REVIEW` → `APPROVED` → `READY_FO
 - Changing angle, core message, strategic positioning, approved brand voice, selected direction, or any other approved-scope field invalidates approval. Set approval false, clear or replace its binding, and request approval again.
 - A production tier override is allowed. Record `selected_production_tier` and `override_risk`; do not relabel experimental execution as evidence-backed.
 - `video-production` (`screenwriter`) MUST only produce a direction where `production_handoff.ready == true` and all approval bindings match.
+- Approval must include `approved_strategy_version`, `approval_actor: USER`, full production scope, and validator-generated `approved_direction_fingerprint`. Any fingerprint mismatch invalidates approval.

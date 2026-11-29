@@ -95,5 +95,15 @@
     "tiktok_shop_id_data_not_available",
     "ocr_pending_on_high_view_competitor_videos",
     "watch_time_and_retention_not_available_private_studio"
-  ]
+  ],
+  "source_manifest": {
+    "/factual_metrics/wowin_creator_video_er_pct": ["wowin_creator_01"],
+    "/factual_metrics/category_median_er_pct": [],
+    "/outlier_dataset/0/transcript_full": ["wowin_creator_01"],
+    "/outlier_dataset/1/metrics/play": ["comp_promo_01"],
+    "/outlier_dataset/2/metrics/play": ["comp_bundle_02"],
+    "/derived_insights/1": ["comp_promo_01", "comp_bundle_02"],
+    "/audience_intelligence/high_purchase_intent_comments/0": [],
+    "/audience_intelligence/high_purchase_intent_comments/1": []
+  }
 }
