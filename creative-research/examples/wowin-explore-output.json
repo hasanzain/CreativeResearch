@@ -1,0 +1,676 @@
+{
+  "meta": {
+    "schema_version": "1.2.0",
+    "strategy_id": "strategy-kecap-manis-wowin-2026-11-29-001",
+    "research_run_id": "wowin-research-2026-11-29",
+    "strategy_version": "1.0.0",
+    "created_at": "2026-11-29T00:00:00Z",
+    "updated_at": "2026-11-29T00:00:00Z",
+    "source_skill": "creative-research",
+    "upstream_source": "examples/wowin-research-input.json",
+    "downstream_target": "video-production",
+    "research_flow_used": "Flow A",
+    "target_region": "ID",
+    "output_slug": "kecap-manis-wowin",
+    "confidence_definition": "creative_confidence (HIGH|MEDIUM|LOW|EXPLORATORY) is qualitative strategic alignment with evidence, NOT probability of virality or conversion."
+  },
+  "strategy_status": "PROPOSED",
+  "selected_direction_id": null,
+  "user_approval": {
+    "approved": false,
+    "approval_source": null,
+    "approved_direction_id": null,
+    "approved_at": null,
+    "approved_scope": [],
+    "invalidated_reason": null,
+    "notes": null
+  },
+  "input_context": {
+    "product_name": "Kecap Manis Wowin",
+    "product_category": "Bumbu Dapur / Kecap Manis (FMCG)",
+    "user_goal": "Membuat video TikTok untuk produk Kecap Manis Wowin",
+    "target_audience": null,
+    "existing_brand_personality": null,
+    "existing_tone": [],
+    "user_format_preference": null,
+    "user_execution_preferences": {},
+    "user_creative_idea": null,
+    "account_stage": "EXPLORATION",
+    "first_party_evidence": [],
+    "past_learnings": [],
+    "research_run_id": "wowin-research-2026-11-29",
+    "verified_product_facts": ["Kecap Manis Wowin"]
+  },
+  "creative_mode": "EXPLORE",
+  "creative_diagnosis": {
+    "summary": "Sampel video kompetitor berjangkauan tinggi (650k-1.65M plays) banyak menampilkan narasi harga/promo/bundling, namun itu merupakan pola konten—bukan bukti kausal tunggal atas tingginya views. Sementara itu, satu video kreator Wowin mencatat 5.85% ER dibanding median kategori 0.59% saat mengangkat rasa nostalgia; ini sinyal keterlibatan yang layak diuji, bukan bukti konversi penjualan. Di komentar, muncul friksi jelas mengenai lokasi pembelian dan ketersediaan COD.",
+    "category_behavior": "Penonton mencari kecap manis yang gurih, kental, dan praktis untuk masakan harian.",
+    "competitor_behavior": "Konten kompetitor berjangkauan tinggi dalam sampel banyak memakai hook harga, promo, dan bundling.",
+    "engagement_benchmark": "Median ER kategori ~0.59%; video kreator Wowin (wowin_creator_01) mencapai 5.85% ER pada 45.4k plays.",
+    "content_saturation": "Tinggi pada sudut pandang diskon/bundling; ruang diferensiasi terbuka pada narasi rasa autentik dan kejelasan akses beli.",
+    "distribution_or_conversion_friction": "Komentar berintent tinggi menanyakan lokasi toko/warung dan ketersediaan COD.",
+    "content_gaps": [
+      "Konten rasa dan tekstur tanpa bergantung pada perang harga",
+      "Konten yang menjawab keberatan pembelian (lokasi beli & COD)"
+    ],
+    "evidence_sufficiency": "MEDIUM"
+  },
+  "audience_tension": [
+    {
+      "id": "ten_1",
+      "functional_problem": "Sulit memilih kecap manis yang gurih dan kental untuk masakan harian tanpa terasa encer.",
+      "human_tension": "Ingin masakan rumahan terasa sedap dan akrab seperti jajanan favorit tanpa perlu meracik banyak bumbu.",
+      "epistemic_type": "HYPOTHESIS",
+      "evidence_strength": "MEDIUM",
+      "supporting_facts": [
+        "wowin_creator_01 menyebut rasa mirip abang bakso (45.4k plays, 5.85% ER).",
+        "Kelemahan review kompetitor menyebut kecap terlalu encer saat ditumis."
+      ]
+    },
+    {
+      "id": "ten_2",
+      "functional_problem": "Tertarik mencoba produk tetapi ragu soal akses beli dan metode pembayaran.",
+      "human_tension": "Takut repot mencari produk di warung terdekat atau gagal bayar jika tidak tersedia COD.",
+      "epistemic_type": "INSIGHT",
+      "evidence_strength": "HIGH",
+      "supporting_facts": [
+        "Komentar menanyakan lokasi pembelian di warung/toko.",
+        "Komentar menanyakan opsi pembayaran COD."
+      ]
+    }
+  ],
+  "research_signals": [
+    {
+      "id": "sig_1",
+      "signal": "nostalgic_authentic_taste_engagement",
+      "epistemic_type": "INSIGHT",
+      "evidence_tier": "TIER_4_ORGANIC_TRACTION",
+      "evidence": [
+        {
+          "source_ref": {
+            "artifact": "examples/wowin-research-input.json",
+            "json_pointer": "/outlier_dataset/0/transcript_full",
+            "source_type": "VIDEO_CONTENT",
+            "source_video_ids": ["wowin_creator_01"],
+            "source_url": "https://www.tiktok.com/@creator/video/wowin_creator_01"
+          },
+          "observation": "Kecap ini rasanya tuh mirip banget sama kecap abang bakso langganan waktu kecil, gurih dan kental.",
+          "limitations": ["Observation comes from one sampled video"]
+        },
+        {
+          "source_ref": {
+            "artifact": "examples/wowin-research-input.json",
+            "json_pointer": "/factual_metrics/wowin_creator_video_er_pct",
+            "source_type": "VIDEO_METRIC",
+            "source_video_ids": ["wowin_creator_01"],
+            "source_url": "https://www.tiktok.com/@creator/video/wowin_creator_01"
+          },
+          "observation": 0.0585,
+          "limitations": ["Metric is an engagement proxy, not sales evidence"]
+        }
+      ],
+      "limitations": [
+        "Berasal dari satu video Wowin (1 sumber independen); metrik dan transkrip berasal dari video yang sama.",
+        "Engagement tinggi bukan bukti konversi penjualan."
+      ],
+      "evidence_strength": "MEDIUM",
+      "creative_implication": "Sudut rasa akrab layak diuji untuk membangun minat, tetapi efektivitas konversinya belum terbukti."
+    },
+    {
+      "id": "sig_2",
+      "signal": "competitor_price_promo_pattern",
+      "epistemic_type": "FACT",
+      "evidence_tier": "TIER_4_ORGANIC_TRACTION",
+      "evidence": [
+        {
+          "source_ref": {
+            "artifact": "examples/wowin-research-input.json",
+            "json_pointer": "/outlier_dataset/1/metrics/play",
+            "source_type": "VIDEO_METRIC",
+            "source_video_ids": ["comp_promo_01"],
+            "source_url": "https://www.tiktok.com/@comp/video/comp_promo_01"
+          },
+          "observation": 1650000,
+          "limitations": ["Reach does not establish promotion as causal"]
+        },
+        {
+          "source_ref": {
+            "artifact": "examples/wowin-research-input.json",
+            "json_pointer": "/outlier_dataset/2/metrics/play",
+            "source_type": "VIDEO_METRIC",
+            "source_video_ids": ["comp_bundle_02"],
+            "source_url": "https://www.tiktok.com/@comp/video/comp_bundle_02"
+          },
+          "observation": 650000,
+          "limitations": ["Reach does not establish promotion as causal"]
+        },
+        {
+          "source_ref": {
+            "artifact": "examples/wowin-research-input.json",
+            "json_pointer": "/outlier_dataset",
+            "source_type": "COMPETITOR_REVIEW",
+            "source_video_ids": ["comp_promo_01", "comp_bundle_02"],
+            "source_url": null
+          },
+          "observation": "Two sampled competitor videos combine high reach with price, promo, or bundle context.",
+          "limitations": ["Two videos are not a causal market-wide pattern", "OCR remains pending"]
+        }
+      ],
+      "limitations": [
+        "OCR pada video kompetitor belum diekstrak penuh (needs_ocr=true).",
+        "Korelasi promo dengan views tinggi bukan bukti kausal tunggal (ukuran akun, boost iklan, dan algoritma berpengaruh)."
+      ],
+      "evidence_strength": "MEDIUM",
+      "creative_implication": "Hindari masuk ke perang harga mentah; gunakan diferensiasi rasa sambil tetap mempelajari struktur hook kompetitor."
+    },
+    {
+      "id": "sig_3",
+      "signal": "purchase_and_cod_friction",
+      "epistemic_type": "FACT",
+      "evidence_tier": "TIER_2_CUSTOMER_VOICE",
+      "evidence": [
+        {
+          "source_ref": {
+            "artifact": "examples/wowin-research-input.json",
+            "json_pointer": "/audience_intelligence/high_purchase_intent_comments/0",
+            "source_type": "COMMENT",
+            "source_video_ids": [],
+            "source_url": null
+          },
+          "observation": "Beli di mana kak? Di warung dekat rumah belum ada",
+          "limitations": ["Comment sample is not representative of all viewers"]
+        },
+        {
+          "source_ref": {
+            "artifact": "examples/wowin-research-input.json",
+            "json_pointer": "/audience_intelligence/high_purchase_intent_comments/1",
+            "source_type": "COMMENT",
+            "source_video_ids": [],
+            "source_url": null
+          },
+          "observation": "Bisa COD gak ini? Mau coba yang ukuran botol sedang",
+          "limitations": ["Comment sample is not representative of all viewers"]
+        }
+      ],
+      "limitations": [
+        "Data penjualan aktual TikTok Shop ID tidak tersedia untuk mengukur seberapa besar friksi ini menurunkan konversi."
+      ],
+      "evidence_strength": "HIGH",
+      "creative_implication": "Perlu konten yang secara eksplisit menjawab lokasi pembelian dan opsi COD."
+    },
+    {
+      "id": "sig_4",
+      "signal": "category_engagement_baseline",
+      "epistemic_type": "FACT",
+      "evidence_tier": "TIER_4_ORGANIC_TRACTION",
+      "evidence": [
+        {
+          "source_ref": {
+            "artifact": "examples/wowin-research-input.json",
+            "json_pointer": "/factual_metrics/category_median_er_pct",
+            "source_type": "AGGREGATED_METRIC",
+            "source_video_ids": [],
+            "source_url": null
+          },
+          "observation": 0.0059,
+          "limitations": ["Median represents available research sample, not the entire TikTok market"]
+        }
+      ],
+      "limitations": ["Category median is an aggregate benchmark, not sales evidence."],
+      "evidence_strength": "MEDIUM",
+      "creative_implication": "Use category median as a benchmark for testing, not as proof of conversion."
+    }
+  ],
+  "creative_opportunities": [
+    {
+      "id": "opp_1",
+      "opportunity": "Uji diferensiasi lewat nostalgia rasa autentik alih-alih ikut perang harga",
+      "why_it_exists": "Sampel kompetitor padat di sudut promo/bundling sementara sinyal ER tinggi Wowin muncul dari memori rasa familiar.",
+      "supporting_signal_ids": ["sig_1", "sig_2", "sig_4"],
+      "evidence_strength": "MEDIUM",
+      "potential_advantage": "Membangun preferensi rasa tanpa menggerus margin lewat diskon terus-menerus.",
+      "risk": "Sinyal baru berasal dari 1 video Wowin; perlu validasi ulang di akun brand."
+    },
+    {
+      "id": "opp_2",
+      "opportunity": "Jadikan kejelasan akses beli (lokasi & COD) sebagai fungsi konten tersendiri atau penutup CTA",
+      "why_it_exists": "Audiens yang sudah tertarik di komentar terhambat karena tidak tahu cara membeli.",
+      "supporting_signal_ids": ["sig_3"],
+      "evidence_strength": "HIGH",
+      "potential_advantage": "Mengurangi kebocoran niat beli dari penonton yang sudah tertarik oleh cerita rasa.",
+      "risk": "Informasi toko/COD yang tidak akurat berisiko merusak kepercayaan."
+    }
+  ],
+  "brand_direction": {
+    "positioning_shift": {
+      "from_pattern": "Kecap manis murah / promo bundling",
+      "to_direction": "Kecap manis gurih-kental dengan rasa akrab untuk masakan rumah + akses beli jelas",
+      "reasoning": "Menghindari kejenuhan perang harga sambil menjawab hambatan beli di komentar.",
+      "evidence_strength": "MEDIUM"
+    },
+    "brand_voice": {
+      "source": "AI_RECOMMENDATION",
+      "tone": ["hangat", "akrab", "jujur", "praktis"],
+      "reasoning": "Rekomendasi AI (bukan fakta brand): nada hangat dan membumi selaras dengan kategori bumbu dapur harian serta sudut nostalgia kuliner.",
+      "evidence_strength": "MEDIUM",
+      "market_conflict_note": null
+    },
+    "claims_guardrails": [
+      {
+        "claim": "Rasa gurih dan kental mirip racikan abang bakso",
+        "status": "REQUIRES_VERIFICATION",
+        "allowed_in_production_copy": false,
+        "source_ref": null,
+        "note": "Verifikasi kesesuaian profil rasa produk sebelum dijadikan klaim utama."
+      },
+      {
+        "claim": "Ketersediaan COD dan daftar kanal pembelian (online/warung)",
+        "status": "REQUIRES_VERIFICATION",
+        "allowed_in_production_copy": false,
+        "source_ref": null,
+        "note": "Wajib dikonfirmasi pemilik brand sebelum dimasukkan ke CTA."
+      }
+    ]
+  },
+  "creative_territories": [
+    {
+      "id": "ter_1",
+      "territory": "Nostalgia Rasa Abang Bakso / Jajanan Favorit",
+      "core_promise": "Membawa rasa kecap gurih-kental yang akrab dari jajanan favorit ke dapur rumah.",
+      "audience_tension_id": "ten_1",
+      "supporting_signal_ids": ["sig_1", "sig_2", "sig_4"],
+      "evidence_strength": "MEDIUM",
+      "differentiation": "Berbasis memori rasa emosional, bukan potongan harga.",
+      "risk": "Didukung 1 video kreator; konversi penjualan belum terbukti.",
+      "possible_executions": ["UGC + food_demonstration", "POV + storytelling", "cinematic + storytelling"]
+    },
+    {
+      "id": "ter_2",
+      "territory": "Masak Harian Praktis Bukti Tekstur Kental",
+      "core_promise": "Satu sentuhan kecap kental membuat tumisan sederhana terasa lebih sedap.",
+      "audience_tension_id": "ten_1",
+      "supporting_signal_ids": ["sig_1"],
+      "evidence_strength": "MEDIUM",
+      "differentiation": "Menjawab keluhan kecap encer di ulasan kompetitor lewat bukti visual.",
+      "risk": "Mudah terasa generik jika hook visual awal kurang kontras.",
+      "possible_executions": ["food_demonstration + hook_proof_cta", "comparison + raw_handheld"]
+    },
+    {
+      "id": "ter_3",
+      "territory": "Kejelasan Akses Beli & COD",
+      "core_promise": "Rasa andalan keluarga yang mudah dibeli dengan opsi pembayaran jelas.",
+      "audience_tension_id": "ten_2",
+      "supporting_signal_ids": ["sig_3"],
+      "evidence_strength": "HIGH",
+      "differentiation": "Mengubah friksi komentar menjadi konten jawaban pembelian yang jelas.",
+      "risk": "Terasa terlalu transaksional jika tidak dipadukan konteks rasa.",
+      "possible_executions": ["talking_head + problem_solution", "UGC + product_demo"]
+    }
+  ],
+  "format_options": [
+    {
+      "id": "fmt_1",
+      "territory_id": "ter_1",
+      "format_label": "UGC food demonstration",
+      "creative_execution": {
+        "content_type": "food_demonstration",
+        "narrative_structure": "hook_proof_cta",
+        "presentation_mode": "UGC",
+        "visual_treatment": "raw_handheld",
+        "tone": "warm_relatable",
+        "audio_treatment": "voiceover_natural"
+      },
+      "strategic_role": "Minat rasa + kejelasan pembelian",
+      "works_with_territory": true,
+      "evidence_for_angle": "MEDIUM",
+      "evidence_for_format": "MEDIUM",
+      "execution_evidence": {
+        "content_type": {"evidence_strength": "MEDIUM", "basis": "Food demonstration appears in the sampled Wowin video."},
+        "narrative_structure": {"evidence_strength": "MEDIUM", "basis": "Storytelling is inferred from the sampled nostalgia transcript."},
+        "presentation_mode": {"evidence_strength": "NOT_EVALUATED", "basis": "Presentation mode is not isolated in the research payload."},
+        "visual_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "Visual treatment is not evaluated in the payload."},
+        "tone": {"evidence_strength": "MEDIUM", "basis": "Warm, familiar tone is inferred from the sampled transcript."},
+        "audio_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "Audio treatment is not evaluated in the payload."}
+      },
+      "is_experimental_format": false,
+      "reasoning": "Paling dekat dengan pola video kreator wowin_creator_01 sambil menutup friksi beli/COD di akhir."
+    },
+    {
+      "id": "fmt_2",
+      "territory_id": "ter_1",
+      "format_label": "Cinematic POV storytelling",
+      "creative_execution": {
+        "content_type": "food_demonstration",
+        "narrative_structure": "storytelling",
+        "presentation_mode": "POV",
+        "visual_treatment": "cinematic",
+        "tone": "warm_with_light_humor",
+        "audio_treatment": "natural_sound"
+      },
+      "strategic_role": "Eksplorasi jangkauan emosional",
+      "works_with_territory": true,
+      "evidence_for_angle": "MEDIUM",
+      "evidence_for_format": "EXPLORATORY",
+      "execution_evidence": {
+        "content_type": {"evidence_strength": "MEDIUM", "basis": "Food demonstration appears in the sampled Wowin video."},
+        "narrative_structure": {"evidence_strength": "MEDIUM", "basis": "Storytelling is inferred from the sampled nostalgia transcript."},
+        "presentation_mode": {"evidence_strength": "NOT_EVALUATED", "basis": "POV is not isolated in the research payload."},
+        "visual_treatment": {"evidence_strength": "EXPLORATORY", "basis": "Cinematic treatment has no direct category evidence."},
+        "tone": {"evidence_strength": "LOW", "basis": "Warm tone is a creative interpretation of the sampled transcript."},
+        "audio_treatment": {"evidence_strength": "EXPLORATORY", "basis": "Natural sound is not measured in the research payload."}
+      },
+      "is_experimental_format": true,
+      "reasoning": "Angle nostalgia didukung sinyal awal, tetapi eksekusi visual sinematik belum memiliki bukti performa di sampel riset."
+    },
+    {
+      "id": "fmt_3",
+      "territory_id": "ter_3",
+      "format_label": "Talking head purchase-clarification",
+      "creative_execution": {
+        "content_type": "product_demo",
+        "narrative_structure": "problem_solution",
+        "presentation_mode": "talking_head",
+        "visual_treatment": "raw_handheld",
+        "tone": "direct_practical",
+        "audio_treatment": "dialogue_led"
+      },
+      "strategic_role": "Menjawab keberatan dan kebingungan pembelian",
+      "works_with_territory": true,
+      "evidence_for_angle": "HIGH",
+      "evidence_for_format": "LOW",
+      "execution_evidence": {
+        "content_type": {"evidence_strength": "MEDIUM", "basis": "Food demonstration appears in the sampled Wowin video."},
+        "narrative_structure": {"evidence_strength": "MEDIUM", "basis": "Storytelling is inferred from the sampled nostalgia transcript."},
+        "presentation_mode": {"evidence_strength": "NOT_EVALUATED", "basis": "Presentation mode is not isolated in the research payload."},
+        "visual_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "Visual treatment is not evaluated in the payload."},
+        "tone": {"evidence_strength": "MEDIUM", "basis": "Warm, familiar tone is inferred from the sampled transcript."},
+        "audio_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "Audio treatment is not evaluated in the payload."}
+      },
+      "is_experimental_format": false,
+      "reasoning": "Langsung menjawab komentar lokasi beli & COD sebagai video pendamping."
+    }
+  ],
+  "recommended_directions": [
+    {
+      "id": "dir_1",
+      "rank": 1,
+      "epistemic_type": "RECOMMENDATION",
+      "direction": "UGC Nostalgia Rasa + Kejelasan Cara Beli & COD",
+      "territory_id": "ter_1",
+      "creative_execution": {
+        "content_type": "food_demonstration",
+        "narrative_structure": "hook_proof_cta",
+        "presentation_mode": "UGC",
+        "visual_treatment": "raw_handheld",
+        "tone": "warm_relatable",
+        "audio_treatment": "voiceover_natural"
+      },
+      "why_recommended": "Menggabungkan sudut rasa nostalgia (ER 5.85% pada sampel kreator) dengan jawaban atas friksi pembelian/COD dari komentar audiens.",
+      "ranking_rationale": {
+        "evidence_fit": "MEDIUM",
+        "brand_fit": "HIGH",
+        "differentiation": "HIGH",
+        "feasibility": "HIGH",
+        "risk_level": "LOW"
+      },
+      "evidence_strength": "MEDIUM",
+      "strategic_fit": "HIGH",
+      "creative_confidence": "MEDIUM",
+      "confidence_basis": "Angle didukung 1 video kreator (bukan pola massal) dan friksi pembelian didukung komentar berintent tinggi; konversi penjualan belum terukur.",
+      "execution_evidence": {
+        "content_type": {"evidence_strength": "MEDIUM", "basis": "Food demonstration appears in the sampled Wowin video."},
+        "narrative_structure": {"evidence_strength": "MEDIUM", "basis": "Storytelling is inferred from the sampled nostalgia transcript."},
+        "presentation_mode": {"evidence_strength": "NOT_EVALUATED", "basis": "Presentation mode is not isolated in the research payload."},
+        "visual_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "Raw handheld treatment is not evaluated in the payload."},
+        "tone": {"evidence_strength": "MEDIUM", "basis": "Warm, familiar tone is inferred from the sampled transcript."},
+        "audio_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "Audio treatment is not evaluated in the payload."}
+      },
+      "test_hypothesis": {
+        "hypothesis": "Membuka video dengan memori rasa abang bakso + info COD eksplisit di CTA akan meningkatkan comment purchase-intent dibanding video produk biasa.",
+        "isolated_variable": "nostalgia_hook_plus_cod_cta",
+        "target_metric": "save_rate_and_purchase_intent_comments",
+        "pass_signal": "Above category median and clearer purchase-intent response than baseline",
+        "measurement_plan": {
+          "target_metric": "save_rate_and_purchase_intent_comments",
+          "baseline": "category_median_and_prior_product_video",
+          "measurement_window": "7_days",
+          "minimum_sample": null,
+          "data_source": "account_analytics_and_comment_review",
+          "pass_signal": "Above baseline; no invented threshold",
+          "guardrail_metric": "engagement_rate",
+          "measurement_availability": "NEEDS_ACCOUNT_ANALYTICS"
+        }
+      },
+      "execution_risk": "LOW",
+      "novelty": "MEDIUM",
+      "production_handoff": {
+        "ready": false,
+        "direction_id": "dir_1",
+        "recommended_production_tier": "LOW_FI_TEST",
+        "selected_production_tier": "LOW_FI_TEST",
+        "tier_recommendation_reason": "Angle has one-video support and needs low-cost validation before larger investment.",
+        "user_override_allowed": true,
+        "override_risk": null,
+        "recommended_aspect_ratio": "9:16",
+        "recommended_duration_range_sec": {
+          "min": 20,
+          "max": 35,
+          "rationale": "Cukup untuk hook memori rasa, bukti tuang tekstur kental, dan penjelasan singkat opsi beli/COD tanpa terburu-buru."
+        },
+        "core_message": "Kecap Manis Wowin menghadirkan rasa gurih-kental akrab untuk masakan rumah dan mudah dibeli.",
+        "hook_principle": "Picu pengenalan memori rasa kuliner akrab di 3 detik awal sambil menampilkan momen tuang/masak.",
+        "cta_guidance": "Tutup dengan info kanal pembelian dan status COD setelah diverifikasi pemilik brand.",
+        "production_constraints": [
+          "Gunakan nada hangat, akrab, dan praktis (AI_RECOMMENDATION)",
+          "Jangan masukkan teks promo dinamis di generasi video AI; pakai overlay saat editing",
+          "Wajib verifikasi status COD dan kanal distribusi sebelum produksi"
+        ]
+      }
+    },
+    {
+      "id": "dir_2",
+      "rank": 2,
+      "epistemic_type": "RECOMMENDATION",
+      "direction": "Demo Tekstur Kental untuk Masak Cepat",
+      "territory_id": "ter_2",
+      "creative_execution": {
+        "content_type": "food_demonstration",
+        "narrative_structure": "problem_solution",
+        "presentation_mode": "voiceover_broll",
+        "visual_treatment": "clean_studio",
+        "tone": "direct_practical",
+        "audio_treatment": "ASMR"
+      },
+      "why_recommended": "Menjawab keluhan kecap encer kompetitor secara visual dengan fokus pada kepraktisan masak harian.",
+      "ranking_rationale": {
+        "evidence_fit": "MEDIUM",
+        "brand_fit": "MEDIUM",
+        "differentiation": "MEDIUM",
+        "feasibility": "HIGH",
+        "risk_level": "LOW"
+      },
+      "evidence_strength": "MEDIUM",
+      "strategic_fit": "MEDIUM",
+      "creative_confidence": "MEDIUM",
+      "confidence_basis": "Didukung temuan kelemahan review kompetitor dan permintaan pencarian 'kecap manis gurih kental'.",
+      "execution_evidence": {
+        "content_type": {"evidence_strength": "MEDIUM", "basis": "Food demonstration fits search demand and category context."},
+        "narrative_structure": {"evidence_strength": "LOW", "basis": "Problem-solution is a reasonable interpretation, not directly measured."},
+        "presentation_mode": {"evidence_strength": "NOT_EVALUATED", "basis": "Presentation mode is not isolated in the research payload."},
+        "visual_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "Clean studio treatment is not evaluated in the payload."},
+        "tone": {"evidence_strength": "LOW", "basis": "Direct practical tone follows the stated purchase context."},
+        "audio_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "ASMR is experimental in this payload."}
+      },
+      "test_hypothesis": {
+        "hypothesis": "Menunjukkan tekstur kental saat dituang di 3 detik pertama akan menghasilkan hold/save rate lebih tinggi daripada intro produk generik.",
+        "isolated_variable": "visual_viscosity_hook",
+        "target_metric": "save_rate",
+        "pass_signal": "Above category median and prior product-video baseline",
+        "measurement_plan": {
+          "target_metric": "save_rate",
+          "baseline": "category_median_and_prior_product_video",
+          "measurement_window": "7_days",
+          "minimum_sample": null,
+          "data_source": "account_analytics",
+          "pass_signal": "Above baseline; no invented threshold",
+          "guardrail_metric": "engagement_rate",
+          "measurement_availability": "NEEDS_ACCOUNT_ANALYTICS"
+        }
+      },
+      "execution_risk": "LOW",
+      "novelty": "LOW",
+      "production_handoff": {
+        "ready": false,
+        "direction_id": "dir_2",
+        "recommended_production_tier": "LOW_FI_TEST",
+        "selected_production_tier": "LOW_FI_TEST",
+        "tier_recommendation_reason": "Product texture claim needs cheap validation before larger production investment.",
+        "user_override_allowed": true,
+        "override_risk": null,
+        "recommended_aspect_ratio": "9:16",
+        "recommended_duration_range_sec": {
+          "min": 15,
+          "max": 25,
+          "rationale": "Format demo tekstur ringkas menjaga ritme visual tetap padat."
+        },
+        "core_message": "Satu tuangan kecap kental membuat tumisan harian terasa lebih sedap.",
+        "hook_principle": "Tampilkan kontras kekentalan kecap saat melapisi bahan masakan di detik awal.",
+        "cta_guidance": "Arahkan ke keranjang/link pembelian resmi dengan ukuran kemasan yang jelas.",
+        "production_constraints": [
+          "Verifikasi klaim kekentalan sesuai produk asli",
+          "Hindari gerakan jari kompleks bila memakai generasi video AI"
+        ]
+      }
+    },
+    {
+      "id": "dir_3",
+      "rank": 3,
+      "epistemic_type": "EXPERIMENT",
+      "direction": "Eksperimen Cinematic POV Nostalgia Rasa",
+      "territory_id": "ter_1",
+      "creative_execution": {
+        "content_type": "food_demonstration",
+        "narrative_structure": "storytelling",
+        "presentation_mode": "POV",
+        "visual_treatment": "cinematic",
+        "tone": "warm_with_light_humor",
+        "audio_treatment": "natural_sound"
+      },
+      "why_recommended": "Menguji apakah treatment sinematik dapat memperluas jangkauan emosional sudut nostalgia di luar gaya UGC standar.",
+      "ranking_rationale": {
+        "evidence_fit": "LOW",
+        "brand_fit": "MEDIUM",
+        "differentiation": "HIGH",
+        "feasibility": "MEDIUM",
+        "risk_level": "MEDIUM"
+      },
+      "evidence_strength": "EXPLORATORY",
+      "strategic_fit": "MEDIUM",
+      "creative_confidence": "EXPLORATORY",
+      "confidence_basis": "Angle memiliki sinyal awal, namun gaya visual sinematik belum terbukti pada dataset kategori ini.",
+      "execution_evidence": {
+        "content_type": {"evidence_strength": "MEDIUM", "basis": "Food demonstration appears in the sampled Wowin video."},
+        "narrative_structure": {"evidence_strength": "MEDIUM", "basis": "Storytelling is inferred from the sampled nostalgia transcript."},
+        "presentation_mode": {"evidence_strength": "NOT_EVALUATED", "basis": "POV is not isolated in the research payload."},
+        "visual_treatment": {"evidence_strength": "EXPLORATORY", "basis": "Cinematic treatment has no direct category evidence."},
+        "tone": {"evidence_strength": "LOW", "basis": "Warm tone is a creative interpretation of the sampled transcript."},
+        "audio_treatment": {"evidence_strength": "EXPLORATORY", "basis": "Natural sound is not measured in the research payload."}
+      },
+      "test_hypothesis": {
+        "hypothesis": "Treatment visual sinematik dengan suara masakan alami memperpanjang retensi cerita nostalgia dibanding UGC standar.",
+        "isolated_variable": "visual_treatment_cinematic",
+        "target_metric": "engagement_rate_and_shares",
+        "pass_signal": "Above category median and comparable with the approved baseline",
+        "measurement_plan": {
+          "target_metric": "engagement_rate_and_shares",
+          "baseline": "category_median_and_dir_1_baseline",
+          "measurement_window": "7_days",
+          "minimum_sample": null,
+          "data_source": "account_analytics",
+          "pass_signal": "Above baseline; private retention unavailable",
+          "guardrail_metric": "save_rate",
+          "measurement_availability": "NEEDS_ACCOUNT_ANALYTICS"
+        }
+      },
+      "execution_risk": "MEDIUM",
+      "novelty": "HIGH",
+      "production_handoff": {
+        "ready": false,
+        "direction_id": "dir_3",
+        "recommended_production_tier": "LOW_FI_TEST",
+        "selected_production_tier": "LOW_FI_TEST",
+        "tier_recommendation_reason": "Cinematic execution is experimental and should be validated before large investment.",
+        "user_override_allowed": true,
+        "override_risk": null,
+        "recommended_aspect_ratio": "9:16",
+        "recommended_duration_range_sec": {
+          "min": 25,
+          "max": 40,
+          "rationale": "Storytelling sinematik butuh ruang napas adegan tanpa mengorbankan hook awal."
+        },
+        "core_message": "Rasa akrab yang menghidupkan kembali momen hangat makan bersama.",
+        "hook_principle": "Buka dengan audio/visual sensori masakan yang langsung memicu rasa ingin tahu.",
+        "cta_guidance": "Sematkan info cara beli secara halus di penutup.",
+        "production_constraints": [
+          "Perlakukan sebagai uji A/B terhadap Direction 1",
+          "Jaga agar produk tampil alami dalam cerita"
+        ]
+      }
+    }
+  ],
+  "validated_user_idea": null,
+  "risk_and_boundaries": {
+    "evidence_risk": "Sinyal engagement Wowin baru berasal dari 1 video kreator (wowin_creator_01); ER tinggi tidak membuktikan konversi penjualan.",
+    "creative_risk": "Konten demo masak berisiko generik jika hook visual awal tidak membedakan diri.",
+    "brand_risk": "Brand voice masih AI_RECOMMENDATION karena user belum menetapkan kepribadian brand.",
+    "claim_risk": "Klaim kemiripan rasa abang bakso, ketersediaan COD, dan lokasi toko wajib diverifikasi.",
+    "format_risk": "Visual treatment cinematic (dir_3) bersifat eksperimental dan belum terbukti di data riset."
+  },
+  "data_gaps": [
+    {
+      "gap": "tiktok_shop_id_data_not_available",
+      "impact_on_strategy": "Tidak ada data konversi penjualan atau ulasan TikTok Shop ID untuk menguji dampak penjualan tiap sudut.",
+      "mitigation": "Gunakan komentar niat beli sebagai sinyal proksi dan konfirmasi data penjualan internal user."
+    },
+    {
+      "gap": "ocr_pending_on_high_view_competitor_videos",
+      "impact_on_strategy": "Teks on-screen pada video kompetitor 650k-1.65M views belum terekstrak.",
+      "mitigation": "Jangan meniru copy kompetitor; fokus pada diferensiasi rasa dan kejelasan pembelian."
+    },
+    {
+      "gap": "watch_time_and_retention_not_available_private_studio",
+      "impact_on_strategy": "Titik drop-off retensi per detik tidak tersedia.",
+      "mitigation": "Mulai dengan rentang durasi ringkas (15-35 detik) dan pantau retensi di akun sendiri."
+    }
+  ],
+  "user_decision_points": [
+    {
+      "option_number": 1,
+      "label": "Setujui Direction 1 (Direkomendasikan)",
+      "action": "Set strategy_status=APPROVED, selected_direction_id=dir_1, production_handoff.ready=true.",
+      "direction_id": "dir_1",
+      "requires_verification": ["Konfirmasi ketersediaan COD", "Konfirmasi kanal pembelian resmi (TikTok Shop/Shopee/warung)"]
+    },
+    {
+      "option_number": 2,
+      "label": "Setujui Direction 2 atau 3",
+      "action": "Pilih dir_2 (Demo Tekstur) atau dir_3 (Eksperimen Cinematic POV).",
+      "direction_id": null,
+      "requires_verification": []
+    },
+    {
+      "option_number": 3,
+      "label": "Pertahankan angle, ubah dimensi eksekusi",
+      "action": "Tetap pakai ter_1 dengan kombinasi creative_execution pilihan Anda (mis. visual_treatment=anime).",
+      "direction_id": null,
+      "requires_verification": []
+    },
+    {
+      "option_number": 4,
+      "label": "Validasi ide saya sendiri",
+      "action": "Kirim ide video Anda untuk dievaluasi dalam mode VALIDATE tanpa mengganti konsep asli Anda.",
+      "direction_id": null,
+      "requires_verification": []
+    }
+  ]
+}

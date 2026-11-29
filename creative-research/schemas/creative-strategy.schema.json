@@ -1,0 +1,619 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "creative-strategy.schema.json",
+  "title": "Creative Strategy Output Contract",
+  "description": "Machine-readable creative strategy produced by creative-research for downstream video-production (screenwriter).",
+  "type": "object",
+  "required": [
+    "meta",
+    "strategy_status",
+    "selected_direction_id",
+    "user_approval",
+    "input_context",
+    "creative_mode",
+    "creative_diagnosis",
+    "audience_tension",
+    "research_signals",
+    "creative_opportunities",
+    "brand_direction",
+    "creative_territories",
+    "format_options",
+    "recommended_directions",
+    "validated_user_idea",
+    "risk_and_boundaries",
+    "data_gaps",
+    "user_decision_points"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "strategy_id",
+        "research_run_id",
+        "strategy_version",
+        "created_at",
+        "updated_at",
+        "source_skill",
+        "upstream_source",
+        "downstream_target",
+        "confidence_definition"
+      ],
+      "properties": {
+        "schema_version": { "type": "string" },
+        "strategy_id": { "type": "string" },
+        "research_run_id": { "type": "string" },
+        "strategy_version": { "type": "string" },
+        "created_at": { "type": "string" },
+        "updated_at": { "type": "string" },
+        "generated_at": { "type": "string" },
+        "source_skill": { "type": "string", "const": "creative-research" },
+        "upstream_source": { "type": "string" },
+        "downstream_target": { "type": "string" },
+        "research_flow_used": { "type": ["string", "null"] },
+        "target_region": { "type": "string" },
+        "output_slug": { "type": ["string", "null"] },
+        "output_path": { "type": ["string", "null"] },
+        "confidence_definition": {
+          "type": "string",
+          "description": "Explicitly states creative_confidence is qualitative strategic alignment with evidence, NOT virality or conversion probability."
+        }
+      }
+    },
+    "strategy_status": {
+      "type": "string",
+      "enum": ["DRAFT", "PROPOSED", "USER_REVIEW", "APPROVED", "READY_FOR_PRODUCTION", "SUPERSEDED"]
+    },
+    "selected_direction_id": {
+      "type": ["string", "null"]
+    },
+    "user_approval": {
+      "type": "object",
+      "required": [
+        "approved",
+        "approval_source",
+        "approved_direction_id",
+        "approved_at",
+        "approved_scope",
+        "invalidated_reason",
+        "notes"
+      ],
+      "properties": {
+        "approved": { "type": "boolean" },
+        "approval_source": {
+          "type": ["string", "null"],
+          "enum": ["USER_SELECTION", "USER_EXPERIMENTAL_OVERRIDE", null]
+        },
+        "approved_direction_id": { "type": ["string", "null"] },
+        "approved_at": { "type": ["string", "null"] },
+        "approved_scope": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "creative_angle",
+              "core_message",
+              "creative_execution",
+              "brand_voice",
+              "cta_guidance",
+              "production_tier"
+            ]
+          }
+        },
+        "invalidated_reason": { "type": ["string", "null"] },
+        "notes": { "type": ["string", "null"] }
+      }
+    },
+    "input_context": {
+      "type": "object",
+      "required": ["product_name", "product_category", "user_goal", "account_stage", "first_party_evidence"],
+      "properties": {
+        "product_name": { "type": "string" },
+        "product_category": { "type": "string" },
+        "user_goal": { "type": "string" },
+        "target_audience": { "type": ["string", "null"] },
+        "existing_brand_personality": { "type": ["string", "null"] },
+        "existing_tone": { "type": "array", "items": { "type": "string" } },
+        "user_format_preference": { "type": ["string", "null"] },
+        "user_execution_preferences": { "$ref": "#/$defs/creative_execution_partial" },
+        "user_creative_idea": { "type": ["string", "null"] },
+        "account_stage": { "type": "string", "enum": ["EXPLORATION", "SCALING"] },
+        "first_party_evidence": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Verified first-party conversion/test performance evidence. Required to be non-empty for account_stage=SCALING."
+        },
+        "past_learnings": { "type": "array", "items": { "type": "string" } },
+        "verified_product_facts": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "creative_mode": {
+      "type": "string",
+      "enum": ["EXPLORE", "ADAPT", "VALIDATE"]
+    },
+    "creative_diagnosis": {
+      "type": "object",
+      "required": [
+        "summary",
+        "category_behavior",
+        "competitor_behavior",
+        "engagement_benchmark",
+        "content_saturation",
+        "distribution_or_conversion_friction",
+        "evidence_sufficiency"
+      ],
+      "properties": {
+        "summary": { "type": "string" },
+        "category_behavior": { "type": "string" },
+        "competitor_behavior": { "type": "string" },
+        "engagement_benchmark": { "type": "string" },
+        "content_saturation": { "type": "string" },
+        "distribution_or_conversion_friction": { "type": "string" },
+        "content_gaps": { "type": "array", "items": { "type": "string" } },
+        "evidence_sufficiency": { "$ref": "#/$defs/evidence_level" }
+      }
+    },
+    "audience_tension": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "functional_problem", "human_tension", "epistemic_type", "evidence_strength", "supporting_facts"],
+        "properties": {
+          "id": { "type": "string" },
+          "functional_problem": { "type": "string" },
+          "human_tension": { "type": "string" },
+          "epistemic_type": { "type": "string", "enum": ["INSIGHT", "HYPOTHESIS"] },
+          "evidence_strength": { "$ref": "#/$defs/evidence_level" },
+          "supporting_facts": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "research_signals": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "signal", "epistemic_type", "evidence_tier", "evidence", "limitations", "evidence_strength", "creative_implication"],
+        "properties": {
+          "id": { "type": "string" },
+          "signal": { "type": "string" },
+          "epistemic_type": { "type": "string", "enum": ["FACT", "INSIGHT", "HYPOTHESIS"] },
+          "evidence_tier": { "$ref": "#/$defs/evidence_tier" },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/$defs/evidence_item" }
+          },
+          "limitations": { "type": "array", "items": { "type": "string" } },
+          "evidence_strength": { "$ref": "#/$defs/evidence_level" },
+          "creative_implication": { "type": "string" }
+        }
+      }
+    },
+    "creative_opportunities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "opportunity", "why_it_exists", "supporting_signal_ids", "evidence_strength", "potential_advantage", "risk"],
+        "properties": {
+          "id": { "type": "string" },
+          "opportunity": { "type": "string" },
+          "why_it_exists": { "type": "string" },
+          "supporting_signal_ids": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "evidence_strength": { "$ref": "#/$defs/evidence_level" },
+          "potential_advantage": { "type": "string" },
+          "risk": { "type": "string" }
+        }
+      }
+    },
+    "brand_direction": {
+      "type": "object",
+      "required": ["positioning_shift", "brand_voice", "claims_guardrails"],
+      "properties": {
+        "positioning_shift": {
+          "type": "object",
+          "required": ["from_pattern", "to_direction", "reasoning", "evidence_strength"],
+          "properties": {
+            "from_pattern": { "type": "string" },
+            "to_direction": { "type": "string" },
+            "reasoning": { "type": "string" },
+            "evidence_strength": { "$ref": "#/$defs/evidence_level" }
+          }
+        },
+        "brand_voice": {
+          "type": "object",
+          "required": ["source", "tone", "reasoning", "evidence_strength"],
+          "properties": {
+            "source": { "type": "string", "enum": ["USER_DEFINED", "AI_RECOMMENDATION"] },
+            "tone": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+            "reasoning": { "type": "string" },
+            "evidence_strength": { "$ref": "#/$defs/evidence_level" },
+            "market_conflict_note": { "type": ["string", "null"] }
+          }
+        },
+        "claims_guardrails": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["claim", "status", "allowed_in_production_copy", "note"],
+            "properties": {
+              "claim": { "type": "string" },
+              "status": { "type": "string", "enum": ["GROUNDED", "REQUIRES_VERIFICATION"] },
+              "allowed_in_production_copy": { "type": "boolean" },
+              "source_ref": { "$ref": "#/$defs/source_ref_nullable" },
+              "note": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "creative_territories": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["id", "territory", "core_promise", "audience_tension_id", "supporting_signal_ids", "evidence_strength", "differentiation", "risk", "possible_executions"],
+        "properties": {
+          "id": { "type": "string" },
+          "territory": { "type": "string" },
+          "core_promise": { "type": "string" },
+          "audience_tension_id": { "type": "string" },
+          "supporting_signal_ids": { "type": "array", "items": { "type": "string" } },
+          "evidence_strength": { "$ref": "#/$defs/evidence_level" },
+          "differentiation": { "type": "string" },
+          "risk": { "type": "string" },
+          "possible_executions": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+        }
+      }
+    },
+    "format_options": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "territory_id",
+          "format_label",
+          "creative_execution",
+          "strategic_role",
+          "works_with_territory",
+          "evidence_for_angle",
+          "evidence_for_format",
+          "execution_evidence",
+          "is_experimental_format",
+          "reasoning"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "territory_id": { "type": "string" },
+          "format_label": { "type": "string" },
+          "creative_execution": { "$ref": "#/$defs/creative_execution" },
+          "execution_evidence": { "$ref": "#/$defs/execution_evidence_map" },
+          "strategic_role": { "type": "string" },
+          "works_with_territory": { "type": "boolean" },
+          "evidence_for_angle": { "$ref": "#/$defs/evidence_level" },
+          "evidence_for_format": { "$ref": "#/$defs/evidence_level" },
+          "is_experimental_format": { "type": "boolean" },
+          "reasoning": { "type": "string" }
+        }
+      }
+    },
+    "recommended_directions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "rank",
+          "epistemic_type",
+          "direction",
+          "territory_id",
+          "creative_execution",
+          "execution_evidence",
+          "why_recommended",
+          "ranking_rationale",
+          "evidence_strength",
+          "strategic_fit",
+          "creative_confidence",
+          "confidence_basis",
+          "test_hypothesis",
+          "execution_risk",
+          "novelty",
+          "production_handoff"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "rank": { "type": "integer", "minimum": 1 },
+          "epistemic_type": { "type": "string", "enum": ["RECOMMENDATION", "EXPERIMENT"] },
+          "direction": { "type": "string" },
+          "territory_id": { "type": "string" },
+          "creative_execution": { "$ref": "#/$defs/creative_execution" },
+          "execution_evidence": { "$ref": "#/$defs/execution_evidence_map" },
+          "why_recommended": { "type": "string" },
+          "ranking_rationale": {
+            "type": "object",
+            "required": ["evidence_fit", "brand_fit", "differentiation", "feasibility", "risk_level"],
+            "properties": {
+              "evidence_fit": { "$ref": "#/$defs/fit_level" },
+              "brand_fit": { "$ref": "#/$defs/fit_level" },
+              "differentiation": { "$ref": "#/$defs/fit_level" },
+              "feasibility": { "$ref": "#/$defs/fit_level" },
+              "risk_level": { "$ref": "#/$defs/fit_level" }
+            }
+          },
+          "evidence_strength": { "$ref": "#/$defs/evidence_level" },
+          "strategic_fit": { "$ref": "#/$defs/fit_level" },
+          "creative_confidence": { "$ref": "#/$defs/evidence_level" },
+          "confidence_basis": { "type": "string" },
+          "test_hypothesis": {
+            "type": "object",
+            "required": ["hypothesis", "isolated_variable", "target_metric", "pass_signal", "measurement_plan"],
+            "properties": {
+              "hypothesis": { "type": "string" },
+              "isolated_variable": { "type": "string" },
+              "target_metric": { "type": "string" },
+              "pass_signal": { "type": "string" },
+              "measurement_plan": {
+                "type": "object",
+                "required": [
+                  "target_metric",
+                  "baseline",
+                  "measurement_window",
+                  "minimum_sample",
+                  "data_source",
+                  "pass_signal",
+                  "guardrail_metric",
+                  "measurement_availability"
+                ],
+                "properties": {
+                  "target_metric": { "type": "string" },
+                  "baseline": { "type": "string" },
+                  "measurement_window": { "type": "string" },
+                  "minimum_sample": { "type": ["integer", "null"], "minimum": 1 },
+                  "data_source": { "type": "string" },
+                  "pass_signal": { "type": "string" },
+                  "guardrail_metric": { "type": "string" },
+                  "measurement_availability": {
+                    "type": "string",
+                    "enum": ["AVAILABLE_PUBLIC_PROXY", "NEEDS_ACCOUNT_ANALYTICS", "NEEDS_CONVERSION_TRACKING"]
+                  },
+                  "limitations": { "type": "string" }
+                }
+              }
+            }
+          },
+          "execution_risk": { "$ref": "#/$defs/fit_level" },
+          "novelty": { "$ref": "#/$defs/fit_level" },
+          "production_handoff": {
+            "type": "object",
+            "required": [
+              "ready",
+              "direction_id",
+              "recommended_production_tier",
+              "selected_production_tier",
+              "tier_recommendation_reason",
+              "user_override_allowed",
+              "override_risk",
+              "recommended_aspect_ratio",
+              "recommended_duration_range_sec",
+              "core_message",
+              "hook_principle",
+              "cta_guidance",
+              "production_constraints"
+            ],
+            "properties": {
+              "ready": { "type": "boolean" },
+              "direction_id": { "type": "string" },
+              "recommended_production_tier": { "$ref": "#/$defs/production_tier" },
+              "selected_production_tier": { "$ref": "#/$defs/production_tier" },
+              "tier_recommendation_reason": { "type": "string" },
+              "user_override_allowed": { "type": "boolean", "const": true },
+              "override_risk": { "type": ["string", "null"] },
+              "recommended_aspect_ratio": { "type": "string", "enum": ["9:16", "16:9"] },
+              "recommended_duration_range_sec": {
+                "type": "object",
+                "required": ["min", "max", "rationale"],
+                "properties": {
+                  "min": { "type": "integer", "minimum": 5 },
+                  "max": { "type": "integer", "maximum": 180 },
+                  "rationale": { "type": "string" }
+                }
+              },
+              "core_message": { "type": "string" },
+              "hook_principle": { "type": "string" },
+              "cta_guidance": { "type": "string" },
+              "production_constraints": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "validated_user_idea": {
+      "type": ["object", "null"],
+      "required": [
+        "original_idea",
+        "supported_by_research",
+        "unsupported_assumptions",
+        "risks",
+        "opportunities_to_strengthen",
+        "recommended_refinement",
+        "preserves_user_intent"
+      ],
+      "properties": {
+        "original_idea": { "type": "string" },
+        "supported_by_research": { "type": "array", "items": { "type": "string" } },
+        "unsupported_assumptions": { "type": "array", "items": { "type": "string" } },
+        "risks": { "type": "array", "items": { "type": "string" } },
+        "opportunities_to_strengthen": { "type": "array", "items": { "type": "string" } },
+        "recommended_refinement": { "type": "string" },
+        "preserves_user_intent": { "type": "boolean", "const": true }
+      }
+    },
+    "risk_and_boundaries": {
+      "type": "object",
+      "required": ["evidence_risk", "creative_risk", "brand_risk", "claim_risk", "format_risk"],
+      "properties": {
+        "evidence_risk": { "type": "string" },
+        "creative_risk": { "type": "string" },
+        "brand_risk": { "type": "string" },
+        "claim_risk": { "type": "string" },
+        "format_risk": { "type": "string" }
+      }
+    },
+    "data_gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["gap", "impact_on_strategy", "mitigation"],
+        "properties": {
+          "gap": { "type": "string" },
+          "impact_on_strategy": { "type": "string" },
+          "mitigation": { "type": "string" }
+        }
+      }
+    },
+    "user_decision_points": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["option_number", "label", "action", "requires_verification"],
+        "properties": {
+          "option_number": { "type": "integer", "minimum": 1 },
+          "label": { "type": "string" },
+          "action": { "type": "string" },
+          "direction_id": { "type": ["string", "null"] },
+          "requires_verification": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "evidence_level": {
+      "type": "string",
+      "enum": ["HIGH", "MEDIUM", "LOW", "EXPLORATORY"]
+    },
+    "dimension_evidence_level": {
+      "type": "string",
+      "enum": ["HIGH", "MEDIUM", "LOW", "EXPLORATORY", "NOT_EVALUATED"]
+    },
+    "fit_level": {
+      "type": "string",
+      "enum": ["HIGH", "MEDIUM", "LOW"]
+    },
+    "production_tier": {
+      "type": "string",
+      "enum": ["LOW_FI_TEST", "ITERATION", "FULL_PRODUCTION"]
+    },
+    "evidence_tier": {
+      "type": "string",
+      "enum": [
+        "TIER_1_OWN_CONVERTING",
+        "TIER_2_CUSTOMER_VOICE",
+        "TIER_3_COMPETITOR_LONGEVITY",
+        "TIER_4_ORGANIC_TRACTION",
+        "TIER_5_ADJACENT_PATTERN",
+        "TIER_6_INTERNAL_HYPOTHESIS"
+      ]
+    },
+    "source_type": {
+      "type": "string",
+      "enum": [
+        "VIDEO_CONTENT",
+        "VIDEO_METRIC",
+        "AGGREGATED_METRIC",
+        "COMMENT",
+        "SEARCH_DEMAND",
+        "COMPETITOR_REVIEW",
+        "DATA_GAP",
+        "UPSTREAM_ANALYSIS",
+        "UPSTREAM_HYPOTHESIS",
+        "USER_INPUT"
+      ]
+    },
+    "source_ref": {
+      "type": "object",
+      "required": ["artifact", "json_pointer", "source_type", "source_video_ids", "source_url"],
+      "additionalProperties": false,
+      "properties": {
+        "artifact": { "type": "string" },
+        "json_pointer": { "type": "string" },
+        "source_type": { "$ref": "#/$defs/source_type" },
+        "source_video_ids": { "type": "array", "items": { "type": "string" } },
+        "source_url": { "type": ["string", "null"] }
+      }
+    },
+    "source_ref_nullable": {
+      "type": ["object", "null"],
+      "required": ["artifact", "json_pointer", "source_type", "source_video_ids", "source_url"],
+      "additionalProperties": false,
+      "properties": {
+        "artifact": { "type": "string" },
+        "json_pointer": { "type": "string" },
+        "source_type": { "$ref": "#/$defs/source_type" },
+        "source_video_ids": { "type": "array", "items": { "type": "string" } },
+        "source_url": { "type": ["string", "null"] }
+      }
+    },
+    "evidence_item": {
+      "type": "object",
+      "required": ["source_ref", "observation", "limitations"],
+      "additionalProperties": false,
+      "properties": {
+        "source_ref": { "$ref": "#/$defs/source_ref" },
+        "observation": { "type": ["string", "number", "boolean"] },
+        "limitations": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "creative_execution": {
+      "type": "object",
+      "required": ["content_type", "narrative_structure", "presentation_mode", "visual_treatment", "tone", "audio_treatment"],
+      "properties": {
+        "content_type": { "type": "string" },
+        "narrative_structure": { "type": "string" },
+        "presentation_mode": { "type": "string" },
+        "visual_treatment": { "type": "string" },
+        "tone": { "type": "string" },
+        "audio_treatment": { "type": "string" }
+      }
+    },
+    "creative_execution_partial": {
+      "type": "object",
+      "properties": {
+        "content_type": { "type": ["string", "null"] },
+        "narrative_structure": { "type": ["string", "null"] },
+        "presentation_mode": { "type": ["string", "null"] },
+        "visual_treatment": { "type": ["string", "null"] },
+        "tone": { "type": ["string", "null"] },
+        "audio_treatment": { "type": ["string", "null"] }
+      }
+    },
+    "dimension_evidence_item": {
+      "type": "object",
+      "required": ["evidence_strength", "basis"],
+      "additionalProperties": false,
+      "properties": {
+        "evidence_strength": { "$ref": "#/$defs/dimension_evidence_level" },
+        "basis": { "type": "string" }
+      }
+    },
+    "execution_evidence_map": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "content_type": { "$ref": "#/$defs/dimension_evidence_item" },
+        "narrative_structure": { "$ref": "#/$defs/dimension_evidence_item" },
+        "presentation_mode": { "$ref": "#/$defs/dimension_evidence_item" },
+        "visual_treatment": { "$ref": "#/$defs/dimension_evidence_item" },
+        "tone": { "$ref": "#/$defs/dimension_evidence_item" },
+        "audio_treatment": { "$ref": "#/$defs/dimension_evidence_item" }
+      }
+    }
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "meta": {
+    "schema_version": "1.2.0",
+    "strategy_id": "strategy_template",
+    "research_run_id": "research_run_template",
+    "strategy_version": "1.0.0",
+    "created_at": "2026-01-01T00:00:00Z",
+    "updated_at": "2026-01-01T00:00:00Z",
+    "source_skill": "creative-research",
+    "upstream_source": "research-payload.json",
+    "downstream_target": "video-production",
+    "research_flow_used": "Flow A",
+    "target_region": "ID",
+    "output_slug": null,
+    "confidence_definition": "creative_confidence (HIGH|MEDIUM|LOW|EXPLORATORY) is qualitative strategic alignment with evidence, NOT probability of virality or conversion."
+  },
+  "strategy_status": "PROPOSED",
+  "selected_direction_id": null,
+  "user_approval": {
+    "approved": false,
+    "approval_source": null,
+    "approved_direction_id": null,
+    "approved_at": null,
+    "approved_scope": [],
+    "invalidated_reason": null,
+    "notes": null
+  },
+  "input_context": {
+    "product_name": "",
+    "product_category": "",
+    "user_goal": "",
+    "target_audience": null,
+    "existing_brand_personality": null,
+    "existing_tone": [],
+    "user_format_preference": null,
+    "user_execution_preferences": {},
+    "user_creative_idea": null,
+    "account_stage": "EXPLORATION",
+    "first_party_evidence": [],
+    "past_learnings": [],
+    "research_run_id": "research_run_template",
+    "verified_product_facts": []
+  },
+  "creative_mode": "EXPLORE",
+  "creative_diagnosis": {
+    "summary": "",
+    "category_behavior": "",
+    "competitor_behavior": "",
+    "engagement_benchmark": "",
+    "content_saturation": "",
+    "distribution_or_conversion_friction": "",
+    "content_gaps": [],
+    "evidence_sufficiency": "MEDIUM"
+  },
+  "audience_tension": [
+    {
+      "id": "ten_1",
+      "functional_problem": "",
+      "human_tension": "",
+      "epistemic_type": "HYPOTHESIS",
+      "evidence_strength": "MEDIUM",
+      "supporting_facts": []
+    }
+  ],
+  "research_signals": [
+    {
+      "id": "sig_1",
+      "signal": "",
+      "epistemic_type": "FACT",
+      "evidence_tier": "TIER_4_ORGANIC_TRACTION",
+      "evidence": [
+        {
+          "source_ref": {
+            "artifact": "research-payload.json",
+            "json_pointer": "/factual_metrics/example_metric",
+            "source_type": "VIDEO_METRIC",
+            "source_video_ids": [],
+            "source_url": null
+          },
+          "observation": "placeholder",
+          "limitations": ["Template evidence only"]
+        }
+      ],
+      "limitations": [],
+      "evidence_strength": "MEDIUM",
+      "creative_implication": ""
+    }
+  ],
+  "creative_opportunities": [
+    {
+      "id": "opp_1",
+      "opportunity": "",
+      "why_it_exists": "",
+      "supporting_signal_ids": ["sig_1"],
+      "evidence_strength": "MEDIUM",
+      "potential_advantage": "",
+      "risk": ""
+    }
+  ],
+  "brand_direction": {
+    "positioning_shift": {
+      "from_pattern": "",
+      "to_direction": "",
+      "reasoning": "",
+      "evidence_strength": "MEDIUM"
+    },
+    "brand_voice": {
+      "source": "AI_RECOMMENDATION",
+      "tone": ["warm", "simple"],
+      "reasoning": "",
+      "evidence_strength": "MEDIUM",
+      "market_conflict_note": null
+    },
+    "claims_guardrails": [
+      {
+        "claim": "",
+        "status": "REQUIRES_VERIFICATION",
+        "allowed_in_production_copy": false,
+        "source_ref": null,
+        "note": ""
+      }
+    ]
+  },
+  "creative_territories": [
+    {
+      "id": "ter_1",
+      "territory": "",
+      "core_promise": "",
+      "audience_tension_id": "ten_1",
+      "supporting_signal_ids": ["sig_1"],
+      "evidence_strength": "MEDIUM",
+      "differentiation": "",
+      "risk": "",
+      "possible_executions": ["UGC + food_demonstration"]
+    }
+  ],
+  "format_options": [
+    {
+      "id": "fmt_1",
+      "territory_id": "ter_1",
+      "format_label": "UGC food demonstration",
+      "creative_execution": {
+        "content_type": "food_demonstration",
+        "narrative_structure": "hook_proof_cta",
+        "presentation_mode": "UGC",
+        "visual_treatment": "raw_handheld",
+        "tone": "warm_relatable",
+        "audio_treatment": "voiceover_natural"
+      },
+      "strategic_role": "",
+      "works_with_territory": true,
+      "evidence_for_angle": "MEDIUM",
+      "evidence_for_format": "LOW",
+      "execution_evidence": {
+        "content_type": {"evidence_strength": "NOT_EVALUATED", "basis": "No relevant source"},
+        "narrative_structure": {"evidence_strength": "NOT_EVALUATED", "basis": "No relevant source"},
+        "presentation_mode": {"evidence_strength": "NOT_EVALUATED", "basis": "No relevant source"},
+        "visual_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "No relevant source"},
+        "tone": {"evidence_strength": "NOT_EVALUATED", "basis": "No relevant source"},
+        "audio_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "No relevant source"}
+      },
+      "is_experimental_format": false,
+      "reasoning": ""
+    }
+  ],
+  "recommended_directions": [
+    {
+      "id": "dir_1",
+      "rank": 1,
+      "epistemic_type": "RECOMMENDATION",
+      "direction": "",
+      "territory_id": "ter_1",
+      "creative_execution": {
+        "content_type": "food_demonstration",
+        "narrative_structure": "hook_proof_cta",
+        "presentation_mode": "UGC",
+        "visual_treatment": "raw_handheld",
+        "tone": "warm_relatable",
+        "audio_treatment": "voiceover_natural"
+      },
+      "why_recommended": "",
+      "ranking_rationale": {
+        "evidence_fit": "MEDIUM",
+        "brand_fit": "MEDIUM",
+        "differentiation": "MEDIUM",
+        "feasibility": "HIGH",
+        "risk_level": "LOW"
+      },
+      "evidence_strength": "MEDIUM",
+      "strategic_fit": "HIGH",
+      "creative_confidence": "MEDIUM",
+      "confidence_basis": "",
+      "execution_evidence": {
+        "content_type": {"evidence_strength": "NOT_EVALUATED", "basis": "No relevant source"},
+        "narrative_structure": {"evidence_strength": "NOT_EVALUATED", "basis": "No relevant source"},
+        "presentation_mode": {"evidence_strength": "NOT_EVALUATED", "basis": "No relevant source"},
+        "visual_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "No relevant source"},
+        "tone": {"evidence_strength": "NOT_EVALUATED", "basis": "No relevant source"},
+        "audio_treatment": {"evidence_strength": "NOT_EVALUATED", "basis": "No relevant source"}
+      },
+      "test_hypothesis": {
+        "hypothesis": "",
+        "isolated_variable": "hook_angle",
+        "target_metric": "save_rate",
+        "pass_signal": "",
+        "measurement_plan": {
+          "target_metric": "save_rate",
+          "baseline": "category_median",
+          "measurement_window": "",
+          "minimum_sample": null,
+          "data_source": "account_analytics",
+          "pass_signal": "",
+          "guardrail_metric": "engagement_rate",
+          "measurement_availability": "NEEDS_ACCOUNT_ANALYTICS"
+        }
+      },
+      "execution_risk": "LOW",
+      "novelty": "MEDIUM",
+      "production_handoff": {
+        "ready": false,
+        "direction_id": "dir_1",
+        "recommended_production_tier": "LOW_FI_TEST",
+        "selected_production_tier": "LOW_FI_TEST",
+        "tier_recommendation_reason": "",
+        "user_override_allowed": true,
+        "override_risk": null,
+        "recommended_aspect_ratio": "9:16",
+        "recommended_duration_range_sec": {
+          "min": 15,
+          "max": 30,
+          "rationale": ""
+        },
+        "core_message": "",
+        "hook_principle": "",
+        "cta_guidance": "",
+        "production_constraints": []
+      }
+    }
+  ],
+  "validated_user_idea": null,
+  "risk_and_boundaries": {
+    "evidence_risk": "",
+    "creative_risk": "",
+    "brand_risk": "",
+    "claim_risk": "",
+    "format_risk": ""
+  },
+  "data_gaps": [],
+  "user_decision_points": [
+    {
+      "option_number": 1,
+      "label": "Approve Direction 1",
+      "action": "Set strategy_status=APPROVED, selected_direction_id=dir_1, production_handoff.ready=true",
+      "direction_id": "dir_1",
+      "requires_verification": []
+    }
+  ]
+}

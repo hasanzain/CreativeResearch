@@ -1,0 +1,99 @@
+{
+  "flow_used": "Flow A",
+  "target_region": "ID",
+  "product_context": {
+    "product_name": "Kecap Manis Wowin",
+    "product_category": "Bumbu Dapur / Kecap Manis (FMCG)",
+    "known_attributes": ["kecap manis", "kemasan ekonomis/harian"]
+  },
+  "factual_metrics": {
+    "wowin_creator_video_plays": 45400,
+    "wowin_creator_video_er_pct": 5.85,
+    "category_median_er_pct": 0.59,
+    "competitor_top_video_plays_range": [650000, 1650000],
+    "competitor_price_promo_dominance": true,
+    "tiktok_shop_id_available": false
+  },
+  "derived_insights": [
+    "Wowin creator video achieved 5.85% ER (~9.9x category median ER of 0.59%), indicating strong resonance among viewers who watch it despite lower reach (45.4k plays).",
+    "Competitor reach (650k-1.65M plays) is heavily associated with aggressive price, promo, and bundling hooks.",
+    "Comment threads on Wowin/category videos show recurring friction around where to buy, local store availability, and COD options."
+  ],
+  "ai_inferred_hypotheses": [
+    "Nostalgic authentic taste (e.g., street-food / home-cooking familiarity) drives high engagement quality, while price/promo framing drives broad discovery reach.",
+    "Purchase confusion (location/COD) may be suppressing conversion even when taste interest is high."
+  ],
+  "market_demand": {
+    "top_search_suggestions": [
+      { "text": "kecap manis wowin", "score": 92 },
+      { "text": "kecap manis gurih kental", "score": 85 },
+      { "text": "kecap manis murah promo", "score": 78 }
+    ],
+    "hashtag_sizes": [
+      { "name": "kecapmanis", "view_count": 48000000, "user_count": 12400 },
+      { "name": "masaksimpel", "view_count": 210000000, "user_count": 65000 }
+    ],
+    "serp_format_split": { "video_pct": 88.0, "carousel_pct": 12.0 }
+  },
+  "outlier_dataset": [
+    {
+      "video_id": "wowin_creator_01",
+      "url": "https://www.tiktok.com/@creator/video/wowin_creator_01",
+      "duration_ms": 28000,
+      "is_carousel": false,
+      "metrics": { "play": 45400, "digg": 2100, "comment": 185, "share": 190, "collect": 181 },
+      "derived": { "views_to_follower": 2.4, "share_rate": 0.0042, "save_rate": 0.0040, "creator_baseline_lift": 3.1 },
+      "transcript_3s": "Kecap ini rasanya tuh mirip banget sama...",
+      "transcript_full": "Kecap ini rasanya tuh mirip banget sama kecap abang bakso langganan waktu kecil, gurih dan kental.",
+      "needs_ocr": false,
+      "anchors": [],
+      "music": { "id": "m_01", "is_commerce_music": true, "user_count": 12000 }
+    },
+    {
+      "video_id": "comp_promo_01",
+      "url": "https://www.tiktok.com/@comp/video/comp_promo_01",
+      "duration_ms": 18000,
+      "is_carousel": false,
+      "metrics": { "play": 1650000, "digg": 18500, "comment": 620, "share": 940, "collect": 1120 },
+      "derived": { "views_to_follower": 11.2, "share_rate": 0.0006, "save_rate": 0.0007, "creator_baseline_lift": 4.8 },
+      "transcript_3s": null,
+      "transcript_full": null,
+      "needs_ocr": true,
+      "anchors": [],
+      "music": { "id": "m_02", "is_commerce_music": true, "user_count": 45000 }
+    },
+    {
+      "video_id": "comp_bundle_02",
+      "url": "https://www.tiktok.com/@comp/video/comp_bundle_02",
+      "duration_ms": 22000,
+      "is_carousel": false,
+      "metrics": { "play": 650000, "digg": 7200, "comment": 210, "share": 310, "collect": 400 },
+      "derived": { "views_to_follower": 5.4, "share_rate": 0.0005, "save_rate": 0.0006, "creator_baseline_lift": 2.6 },
+      "transcript_3s": null,
+      "transcript_full": null,
+      "needs_ocr": true,
+      "anchors": [],
+      "music": { "id": "m_02", "is_commerce_music": true, "user_count": 45000 }
+    }
+  ],
+  "audience_intelligence": {
+    "high_purchase_intent_comments": [
+      "Beli di mana kak? Di warung dekat rumah belum ada",
+      "Bisa COD gak ini? Mau coba yang ukuran botol sedang"
+    ],
+    "top_questions_and_objections": [
+      "Beli di mana / toko offline mana?",
+      "Apakah bisa COD?",
+      "Beda rasanya sama merek sebelah apa?"
+    ],
+    "competitor_review_weaknesses": [
+      "Terlalu encer saat dipakai tumisan",
+      "Promo bundling sering bikin bingung ukuran kemasan"
+    ]
+  },
+  "data_gaps_flagged": [
+    "tiktok_shop_id_data_not_available",
+    "ocr_pending_on_high_view_competitor_videos",
+    "watch_time_and_retention_not_available_private_studio"
+  ]
+}
