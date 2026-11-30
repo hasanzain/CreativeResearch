@@ -101,7 +101,8 @@
     },
     "strategy_status": {
       "type": "string",
-      "enum": ["DRAFT", "PROPOSED", "USER_REVIEW", "APPROVED", "READY_FOR_PRODUCTION", "SUPERSEDED"]
+      "enum": ["DRAFT", "PROPOSED", "USER_REVIEW", "APPROVED", "READY_FOR_PRODUCTION", "SUPERSEDED"],
+      "description": "APPROVED records explicit user strategy approval with production handoff closed. READY_FOR_PRODUCTION requires the matching approved direction handoff to be ready."
     },
     "selected_direction_id": {
       "type": ["string", "null"]

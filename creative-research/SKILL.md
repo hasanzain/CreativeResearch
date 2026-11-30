@@ -48,12 +48,14 @@ If the research file is missing or incomplete, report the exact missing data and
 
 ## 4. Outputs
 
-1. **Machine-readable artifact**: versioned `creative-strategy.json` conforming to `schemas/creative-strategy.schema.json`. Preserve prior runs using `strategy_id`, `research_run_id`, `created_at`, `updated_at`, and `strategy_version`; do not overwrite an existing strategy unless explicitly updating that version.
+1. **Machine-readable artifact**: versioned `creative-strategy.json` conforming to `schemas/creative-strategy.schema.json`. Preserve prior runs using `strategy_id`, `research_run_id`, `created_at`, `updated_at`, and `strategy_version`; do not overwrite an existing strategy unless explicitly updating that version. Runtime storage and resume are handled by `scripts/creative_research_runtime.py`; it receives payload and manifest paths from its caller.
 2. **Concise Strategist Summary** (in chat, matching user's language):
-   - Creative diagnosis & traceable top signals (with limitations)
-   - Recommended creative direction(s) + brand voice (labeled `USER_DEFINED` or `AI_RECOMMENDATION`)
-   - Explicit uncertainty, claim guardrails (`REQUIRES_VERIFICATION`), and data gaps
-   - Compact **User Decision Point** to approve a direction before `video-production`.
+   - Ringkasan riset dalam bahasa awam: fakta, kesimpulan sementara, dugaan yang perlu diuji, dan batasan.
+   - Creative diagnosis: kebutuhan audiens, masalah, pola, peluang, hal yang belum terbukti, dan alasan strategi aman.
+   - Maksimal tiga creative directions dengan ide, masalah audiens, peran produk, alasan, dasar data, interpretasi AI, batas bukti, risiko, dan status recommendation/experiment.
+   - Creative concept brief tingkat menengah sebagai jembatan ke `screenwriter`, tanpa dialog, shot list, storyboard, atau prompt produksi.
+   - Explicit uncertainty, claim guardrails (`REQUIRES_VERIFICATION`), data gaps, dan compact **User Decision Point**.
+   - Setelah direction dipilih, tampilkan approval preview lengkap beserta nilai konkret; pemilihan direction tidak berarti approval.
 
 ---
 
@@ -84,7 +86,7 @@ See `references/modes-and-formats.md`.
 8. **Multidimensional Execution Options**: Map territories to composable `creative_execution` dimensions (`content_type`, `narrative_structure`, `presentation_mode`, `visual_treatment`, `tone`, `audio_treatment`) instead of a single flat `format` string. Always separate `evidence_for_angle` from `evidence_for_format`. Every dimension carries `source_signal_ids`; use `NOT_EVALUATED` with an empty list when no relevant data exists. Never inherit angle evidence into format evidence. Distinguish evidence-backed, interpreted, experimental, and user-preference choices.
 9. **Recommended Concept Directions**: Rank 1–3 directions (`dir_*`) using explicit `ranking_rationale` (`evidence_fit`, `brand_fit`, `differentiation`, `feasibility`, `risk_level`). Separate `recommendation_status` and top-level `experimental_directions` so experiments are not presented as equal recommendations. Output `evidence_strength`, `strategic_fit`, and qualitative `creative_confidence` separately. Apply tier caps: `TIER_4` max `MEDIUM`, `TIER_5` max `LOW`, `TIER_6` max `EXPLORATORY`. Attach a falsifiable `test_hypothesis` plus `measurement_plan` (`target_metric`, `baseline`, `measurement_window`, `minimum_sample`, `minimum_sample_status`, `data_source`, `pass_signal`, `guardrail_metric`, `measurement_availability`). Null `minimum_sample` requires `TO_BE_DEFINED_BEFORE_TEST`. Treat `recommended_production_tier` as resource advice, not a restriction: record any user-selected override and its `override_risk`. Never invent thresholds or private analytics.
 10. **Risk & Data Gaps**: Audit evidence, creative, brand, claim, and format risks; carry forward `data_gaps_flagged` with `impact_on_strategy` and `mitigation`.
-11. **Approval Gate (`strategy_status`)**: Emit initial file with `strategy_status: "PROPOSED"`, `selected_direction_id: null`, `user_approval.approved: false`, `approved_direction_id: null`, empty `approved_scope`, and `production_handoff.ready: false`. Explicit user approval must bind one direction ID, full production scope, strategy version, `approval_actor: "USER"`, and a direction fingerprint before status becomes `APPROVED`; set `READY_FOR_PRODUCTION` only when the same approved direction is fully prepared for handoff. Material changes invalidate fingerprint and approval, requiring renewed approval. Approval cannot be authored by a tool or model. Downstream production statuses are owned by `video-production`, not this skill.
+11. **Approval Gate (`strategy_status`)**: Emit initial file with `strategy_status: "PROPOSED"`, `selected_direction_id: null`, `user_approval.approved: false`, `approved_direction_id: null`, empty `approved_scope`, and `production_handoff.ready: false`. Explicit user approval must bind one direction ID, full production scope, strategy version, `approval_actor: "USER"`, and a direction fingerprint before status becomes `APPROVED`; `APPROVED` records user approval while keeping `production_handoff.ready: false`. Set `READY_FOR_PRODUCTION` only in a later handoff step when the same approved direction is fully prepared and explicitly allowed downstream. Material changes invalidate fingerprint and approval, requiring renewed approval. Approval cannot be authored by a tool or model. Downstream production statuses are owned by `video-production`, not this skill.
 
 ---
 
@@ -103,7 +105,7 @@ See `references/evidence-hierarchy.md` for the 6-tier source hierarchy (`TIER_1_
 
 1. Do **not** interrogate the user with a 5-question form ("What tone? What format? What style?").
 2. Deliver the best evidence-backed recommendation first.
-3. Ask only for material decisions: approving a direction, changing execution dimensions while keeping the angle, validating their own idea, or verifying `REQUIRES_VERIFICATION` claims (e.g., COD/store availability).
+3. Show direction list as a detailed user-facing checkpoint and stop for a free-text user reply. Accept nama/nomor arah, `bandingkan`, or `revisi`. Setelah pratinjau persetujuan lengkap ditampilkan, stop lagi dan tunggu balasan teks `Setujui`, `Ya, setuju`, `Saya setuju`, atau `revisi`. Direction choice is not approval.
 
 ---
 
@@ -128,7 +130,7 @@ A valid JSON file does not prove strategic reasoning is correct.
 ## 10. Relationship with `market-research` & `video-production`
 
 - **Upstream (`market-research`)**: Reads `research/research-payload.json`. Uses `data_gaps_flagged` directly. Never re-scrapes.
-- **Downstream (`video-production` / `screenwriter`)**: Consumes only a direction where `strategy_status` is `APPROVED` or `READY_FOR_PRODUCTION`, `production_handoff.ready == true`, `production_handoff.direction_id == user_approval.approved_direction_id == selected_direction_id`, and approval scope covers requested strategic fields. It must request renewed approval before changing an approved angle, core message, brand voice, or other approved scope.
+- **Downstream (`video-production` / `screenwriter`)**: Consumes only a direction where `strategy_status` is `READY_FOR_PRODUCTION`, `production_handoff.ready == true`, `production_handoff.direction_id == user_approval.approved_direction_id == selected_direction_id`, and approval scope covers requested strategic fields. `APPROVED` keeps production closed. It must request renewed approval before changing an approved angle, core message, brand voice, or other approved scope.
 
 ---
 

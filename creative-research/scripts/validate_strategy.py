@@ -529,8 +529,10 @@ def validate_strategy(data: dict, artifact_root: Path | None = None) -> list[str
             errors.append(f"strategy_status={status} requires user approval source")
         if not approval.get("approved_at"):
             errors.append(f"strategy_status={status} requires approval timestamp")
-        if ready_dirs != [sel]:
-            errors.append(f"strategy_status={status} requires production_handoff.ready=true only on selected_direction_id ({sel})")
+        if status == "APPROVED" and ready_dirs:
+            errors.append("strategy_status=APPROVED must keep production_handoff.ready=false")
+        if status == "READY_FOR_PRODUCTION" and ready_dirs != [sel]:
+            errors.append(f"strategy_status=READY_FOR_PRODUCTION requires production_handoff.ready=true only on selected_direction_id ({sel})")
         approved_direction = next((d for d in data["recommended_directions"] if d.get("id") == approved_id), None)
         expected_fingerprint = direction_fingerprint(
             approved_direction,
@@ -545,8 +547,8 @@ def validate_strategy(data: dict, artifact_root: Path | None = None) -> list[str
     else:
         if approved:
             errors.append(f"strategy_status={status} cannot have user_approval.approved=true")
-        if sel is not None:
-            errors.append(f"strategy_status={status} must have selected_direction_id=null")
+        if sel is not None and sel not in dir_ids:
+            errors.append(f"strategy_status={status} selected_direction_id must reference a direction")
         if approved_id is not None or approved_scope:
             errors.append(f"strategy_status={status} must have no active approved direction or scope")
         for key in ("approval_source", "approved_at", "approved_strategy_version", "approval_actor", "approved_direction_fingerprint"):
@@ -757,7 +759,8 @@ def run_self_tests() -> int:
         "invalidated_reason": None,
         "notes": "Approved for production",
     }
-    assert validate_strategy(approved), "Expected error when APPROVED but production_handoff.ready is still false"
+    assert not validate_strategy(approved), "APPROVED strategy may keep production_handoff.ready=false"
+    approved["strategy_status"] = "READY_FOR_PRODUCTION"
     approved["recommended_directions"][0]["production_handoff"]["ready"] = True
     assert not validate_strategy(approved)
 

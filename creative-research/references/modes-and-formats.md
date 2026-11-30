@@ -62,12 +62,17 @@ Lifecycle: `DRAFT` → `PROPOSED` → `USER_REVIEW` → `APPROVED` → `READY_FO
   - `user_approval.approved_direction_id`: `null`
   - `user_approval.approved_scope`: `[]`
   - `production_handoff.ready`: `false` on all directions.
-- Only after explicit user selection/approval (or an explicit experimental override):
-  - Set `strategy_status`: `"APPROVED"` or `"READY_FOR_PRODUCTION"`
-  - Set `selected_direction_id`, `user_approval.approved_direction_id`, and each ready direction's `production_handoff.direction_id` to the same `dir_*`
+- After explicit user selection and scope approval:
+  - Set `strategy_status`: `"APPROVED"`
+  - Set `selected_direction_id` and `user_approval.approved_direction_id` to the same `dir_*`
   - Set `user_approval.approved`: `true`, real `approved_at`, `approval_source`, and non-empty `approved_scope`
-  - Set `production_handoff.ready`: `true` on the approved direction only.
+  - Keep `production_handoff.ready`: `false` until a separate downstream handoff approval.
+- Set `strategy_status`: `"READY_FOR_PRODUCTION"` only after the approved direction is fully prepared for downstream handoff; set `production_handoff.ready`: `true` on that direction only.
 - Changing angle, core message, strategic positioning, approved brand voice, selected direction, or any other approved-scope field invalidates approval. Set approval false, clear or replace its binding, and request approval again.
 - A production tier override is allowed. Record `selected_production_tier` and `override_risk`; do not relabel experimental execution as evidence-backed.
 - `video-production` (`screenwriter`) MUST only produce a direction where `production_handoff.ready == true` and all approval bindings match.
-- Approval must include `approved_strategy_version`, `approval_actor: USER`, full production scope, and validator-generated `approved_direction_fingerprint`. Any fingerprint mismatch invalidates approval.
+- Before approval, show human-readable preview containing direction, angle, core message, all execution dimensions, brand voice, CTA, production tier, duration, ratio, guardrails, limitations, and scope values. A field name without its value is invalid preview output.
+- Direction selection is a user-facing stop checkpoint. Show detailed directions and wait for free-text reply (nama/nomor arah, `bandingkan`, atau `revisi`). Selection then sets temporary `selected_direction_id`; it leaves `strategy_status: PROPOSED`, `user_approval.approved: false`, and handoff closed.
+- Approval is also a stop checkpoint. Show complete preview, then wait for explicit text (`Setujui`, `Ya, setuju`, or `Saya setuju`). Do not use a question-only interaction or treat a positive comment as approval.
+- Approval must include `approved_strategy_version`, `approval_actor: USER`, full production scope, and validator-generated `approved_direction_fingerprint`. Any fingerprint mismatch invalidates approval. Positive comments or direction selection are not approval.
+- Before approval, runtime must emit user-facing research summary, diagnosis, direction list, and a concept brief. If user revises audience, product role, tone, CTA, execution preference, core message, claim boundary, or production tier, reset approval and regenerate affected outputs.

@@ -83,6 +83,70 @@ Validator uses Python standard library only. No package installation is required
 
 The JSON Schema is at [`creative-research/schemas/creative-strategy.schema.json`](creative-research/schemas/creative-strategy.schema.json). The validator checks cross-field rules that JSON Schema cannot express, including approval binding and scaling eligibility.
 
+## Runtime core
+
+[`creative_research_runtime.py`](creative-research/scripts/creative_research_runtime.py) mengatur pencarian sumber riset, folder penyimpanan, catatan posisi proses, penyimpanan hasil, dan pemeriksaan akhir. Program ini tidak membuat diagnosis atau arah kreatif, tidak menanyakan pilihan lewat terminal, dan tidak mengisi persetujuan pengguna.
+
+Claude Code coordinator owns user-visible interaction:
+
+1. Run `start` with payload and manifest paths; show `research-summary.md` content.
+2. Produce model strategy, then run `save`; runtime writes diagnosis, directions, and one concept brief per direction.
+3. Show those outputs in Indonesian awam, then stop with a detailed direction checkpoint. User replies freely with direction name/ID, `bandingkan`, or `revisi`.
+4. Setelah pengguna membalas dan memilih arah, panggil `action select`; status tetap `PROPOSED` (masih berupa usulan).
+5. Call `action preview`; show complete `approval-preview.json` content.
+6. Runtime menampilkan pratinjau lengkap lalu berhenti; user membalas teks `Setujui`, `Ya, setuju`, `Saya setuju`, atau `revisi`.
+7. Call `action approve --user-response "Ya, setuju"`; runtime writes approval fields and fingerprint.
+8. Use `revise` before approval to reset selection/approval and regenerate user-facing outputs.
+9. Keep production closed until a separate `READY_FOR_PRODUCTION` strategy is supplied and validated.
+
+Invocation uses paths supplied by caller; runtime creates a unique run directory and never assumes `research/latest-market-research.json`.
+
+```powershell
+python -I creative-research/scripts/creative_research_runtime.py start --payload path/to/research-payload.json --manifest path/to/research-run-manifest.json --output-root path/to/research/runs --artifact-root .
+```
+
+```powershell
+python -I creative-research/scripts/creative_research_runtime.py resume --run-dir path/to/research/runs/<creative-run-id>
+```
+
+```powershell
+python -I creative-research/scripts/creative_research_runtime.py action --run-dir path/to/research/runs/<creative-run-id> select --direction-id dir_1
+```
+
+```powershell
+python -I creative-research/scripts/creative_research_runtime.py action --run-dir path/to/research/runs/<creative-run-id> preview --direction-id dir_1
+```
+
+`preview` writes `approval-preview.json` and `approval-checkpoint.json`, returns complete user-facing values, and stops until user sends explicit text approval.
+
+```powershell
+python -I creative-research/scripts/creative_research_runtime.py action --run-dir path/to/research/runs/<creative-run-id> approve --direction-id dir_1 --user-response "Ya, setuju"
+```
+
+Run artifacts:
+
+```text
+<run-dir>/
+├── creative-strategy.json
+├── research-summary.md
+├── creative-diagnosis.md
+├── creative-directions.md
+├── creative-concept-brief-dir_*.md
+├── approval-preview.json
+├── approval-checkpoint.json
+├── qa-report.md
+├── validation-result.json
+└── execution-state.json
+```
+
+`APPROVED` means user approved strategy scope while production handoff remains closed. `READY_FOR_PRODUCTION` means selected handoff is ready; downstream production remains outside this runtime.
+
+Runtime acceptance check:
+
+```powershell
+python -I creative-research/scripts/creative_research_runtime.py --self-test
+```
+
 ## Input contract
 
 Provide three groups of input.
@@ -267,7 +331,7 @@ Initial output must be proposed:
 }
 ```
 
-A production-ready handoff requires approval bindings at strategy level and inside the selected direction. `production_handoff` belongs to the matching item in `recommended_directions[]`:
+`APPROVED` records explicit user approval of strategy scope while keeping production closed. `READY_FOR_PRODUCTION` is a separate handoff state. `production_handoff` belongs to the matching item in `recommended_directions[]`:
 
 ```json
 {
@@ -294,7 +358,7 @@ A production-ready handoff requires approval bindings at strategy level and insi
     {
       "id": "dir_01",
       "production_handoff": {
-        "ready": true,
+        "ready": false,
         "direction_id": "dir_01"
       }
     }
@@ -304,15 +368,17 @@ A production-ready handoff requires approval bindings at strategy level and insi
 
 Never copy the timestamp above. Record the actual approval event.
 
-`video-production` must reject a handoff when any of these is false:
+A downstream handoff must satisfy all conditions:
 
 ```text
-strategy_status is APPROVED or READY_FOR_PRODUCTION
+strategy_status == READY_FOR_PRODUCTION
 user_approval.approved == true
 selected_direction_id == user_approval.approved_direction_id
 selected_direction_id == production_handoff.direction_id
 production_handoff.ready == true
 ```
+
+`APPROVED` alone never starts scriptwriting or production.
 
 If angle, core message, strategic positioning, approved brand voice, selected direction, or another approved-scope field changes, invalidate approval and request approval again. Downstream production statuses such as `IN_PRODUCTION` and `COMPLETED` belong to `video-production`, not this skill.
 
@@ -389,6 +455,7 @@ creative-research/
 ├── templates/
 │   └── creative-strategy.template.json
 └── scripts/
+    ├── creative_research_runtime.py
     └── validate_strategy.py
 ```
 
